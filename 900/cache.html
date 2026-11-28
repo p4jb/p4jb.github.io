@@ -1,48 +1,69 @@
 <!DOCTYPE html>
-<html lang="en" manifest="PSPulse.manifest">
+<html lang="en" manifest="P4JB.manifest">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eaf2fb">
-<title>P4JB // PS4 9.00 HOST / CACHE</title>
-
-
-<link rel="stylesheet" href="/p4jb-liquid.css">
+<meta name="theme-color" content="#050a18">
+<title>P4JB v2.0 // PS4 9.00 HOST / CACHE</title>
+<link rel="stylesheet" href="../p4jb-ui-core.css?v=2.0">
+<style>
+  .boot-list { list-style: none; margin: 14px 0 0; color: #b8d8f8; font-size: 13px; line-height: 1.8; position: relative; z-index: 1; }
+  .boot-list b { color: #00e5ff; }
+</style>
 </head>
-<body>
-<div class="shell">
-<header class="topbar">
-  <div class="brand"><div>P4JB<small>PLAYSTATION 4 HOST</small></div></div>
-  <div class="fw">FIRMWARE&nbsp; 9.00</div>
-  
-</header>
-<main>
-  <div class="eyebrow" data-i18n="command">$ ./cache --install</div>
-  <h1 data-i18n="heading">Loading <span>offline cache</span></h1>
-  <ul class="boot"><li>[ <b>ok</b> ] <span data-i18n="bootReady">exploit chain ready</span></li><li>[ <b>ok</b> ] <span data-i18n="bootDownload">offline cache ready</span></li></ul>
-  <section class="panel" aria-live="polite">
-    <div class="state" hidden><i class="dot" id="statusDot"></i><span id="stateLabel" data-i18n="initializing">INITIALIZING</span></div>
-    <div class="progress-meta"><span></span><span id="progressText">0%</span></div>
-    <div class="track"><div id="myBar"></div></div>
-    <div id="progress" data-i18n="loadingWait">Loading.. Please Wait !!!</div>
-    <div id="cacheStatus" data-i18n="initializingCache">Initializing cache system...</div>
-  </section>
-</main>
-<footer class="modx-copyright"><span>© 2026 P4JB — Built for the PlayStation 4 community. All Rights Reserved.</span><span>Designed with passion. Powered by the community.</span></footer>
+<body class="crystal-dashboard">
+
+<div class="core-container">
+  <header class="core-header">
+    <a class="brand" href="../index.html">
+      <div class="brand-badge">P4</div>
+      <div class="brand-text">
+        <strong>P4JB <span style="color:#00e5ff;font-size:12px">v2.0</span></strong>
+        <small>FIRMWARE 9.00 CACHE</small>
+      </div>
+    </a>
+    <div class="core-actions">
+      <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+      <a class="pill-btn active" href="../index.html">← All Firmwares</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="core-hero">
+      <div class="eyebrow" data-i18n="command">$ ./cache --install</div>
+      <h1 data-i18n="heading">Loading <span style="color:#00e5ff;">offline cache</span></h1>
+      <ul class="boot-list">
+        <li>[ <b>OK</b> ] <span data-i18n="bootReady">exploit chain ready</span></li>
+        <li>[ <b>OK</b> ] <span data-i18n="bootDownload">offline cache ready</span></li>
+      </ul>
+    </section>
+
+    <section class="status-panel" aria-live="polite">
+      <div class="panel-head">
+        <span>CACHE DEPLOYMENT</span>
+        <span id="stateLabel" data-i18n="initializing">INITIALIZING</span>
+      </div>
+      <div class="state" hidden><i class="dot" id="statusDot"></i></div>
+      <div class="progress-meta"><span>DOWNLOAD PROGRESS</span><span id="progressText">0%</span></div>
+      <div class="track"><div id="myBar"></div></div>
+      <div id="progress" data-i18n="loadingWait">Loading.. Please Wait !!!</div>
+      <div id="cacheStatus" data-i18n="initializingCache">Initializing cache system...</div>
+    </section>
+  </main>
+
+  <footer class="core-footer">
+    <span><strong>P4JB v2.0</strong> — Built for the PlayStation 4 community</span>
+    <span>© 2026 P4JB. All rights reserved.</span>
+  </footer>
 </div>
+
 <script>
 (function(){
-  var translations={"command":{"en":"$ ./cache --install"},"heading":{"en":"Loading <em>offline cache</em>"},"intro":{"en":"Preparing the P4JB host for offline use. Keep the PS4 browser open and connected to the internet until the cache process finishes."},"cacheTitle":{"en":"CACHE DEPLOYMENT"},"initializing":{"en":"INITIALIZING"},"downloadProgress":{"en":"Download progress"},"starting":{"en":"Loading.. Please Wait !!!"},"waiting":{"en":"Initializing cache system..."},"check":{"en":"01 / CHECK"},"checkManifest":{"en":"Check cache manifest"},"sync":{"en":"02 / SYNC"},"downloadResources":{"en":"Download host resources"},"readyStep":{"en":"03 / READY"},"openHost":{"en":"Open offline host"},"notice":{"en":"Do not close this page or turn off the console during cache installation. The host will open automatically when caching is complete."},"project":{"en":"P4JB HOST PROJECT"},"cacheSystem":{"en":"CACHE SYSTEM"},"cacheUpdate":{"en":"CACHE UPDATE"},"bootReady":{"en":"exploit chain ready"},"bootDownload":{"en":"offline cache ready"},"loadingWait":{"en":"Loading.. Please Wait !!!"},"initializingCache":{"en":"Initializing cache system..."},"checking":{"en":"Checking host files..."},"contacting":{"en":"Initializing cache system..."},"installing":{"en":"Page Caching Started!!"},"downloading":{"en":"Downloading host files. Do not close the browser."},"receiving":{"en":"Downloading host files..."},"installed":{"en":"Page Cached Successfully!!!"},"updated":{"en":"Cache Updated Successfully!!!"},"upToDate":{"en":"Offline Cache Ready"},"opening":{"en":"Opening the cached host..."},"completeOpen":{"en":"Opening the cached host..."},"unavailable":{"en":"Offline cache is not supported by this browser."},"openPS4":{"en":"Open this page in the PS4 browser."},"failed":{"en":"Offline cache failed."},"stayOnline":{"en":"Stay online, clear browser data, and reload this page."},"cacheEngineUnavailable":{"en":"Cache engine unavailable."},"supportedBrowser":{"en":"Open this page in the PS4 browser that supports Application Cache."},"checkingUpdates":{"en":"Checking for host updates..."},"manifestContact":{"en":"Initializing cache system..."},"downloadingResources":{"en":"Downloading host files. Do not close the browser."},"installationFailed":{"en":"Offline cache failed."},"manifestFailed":{"en":"Stay online, clear browser data, and reload this page."},"manifestUnavailable":{"en":"Offline cache failed."},"manifestObsolete":{"en":"Stay online, clear browser data, and reload this page."},"manifestCouldNotUse":{"en":"Stay online, clear browser data, and reload this page."},"alreadyInstalled":{"en":"Offline Cache Ready"},"alreadyUpdated":{"en":"Offline Cache Ready"},"timedOut":{"en":"Offline cache failed."},"timeoutDetail":{"en":"Stay online, clear browser data, and reload this page."},"keepOpen":{"en":"Downloading host files. Do not close the browser."},"ready":{"en":"READY"},"error":{"en":"ERROR"},"stateChecking":{"en":"CHECKING"},"stateDownloading":{"en":"DOWNLOADING"}};
+  var translations={"command":{"en":"$ ./cache --install"},"heading":{"en":"Loading <span style='color:#00e5ff;'>offline cache</span>"},"initializing":{"en":"INITIALIZING"},"bootReady":{"en":"exploit chain ready"},"bootDownload":{"en":"offline cache ready"},"loadingWait":{"en":"Loading.. Please Wait !!!"},"initializingCache":{"en":"Initializing cache system..."},"checking":{"en":"Checking host files..."},"contacting":{"en":"Initializing cache system..."},"installing":{"en":"Page Caching Started!!"},"downloading":{"en":"Downloading host files. Do not close the browser."},"receiving":{"en":"Downloading host files..."},"installed":{"en":"Page Cached Successfully!!!"},"updated":{"en":"Cache Updated Successfully!!!"},"completeOpen":{"en":"Opening the cached host..."},"cacheEngineUnavailable":{"en":"Cache engine unavailable."},"supportedBrowser":{"en":"Open this page in the PS4 browser that supports Application Cache."},"installationFailed":{"en":"Offline cache failed."},"manifestFailed":{"en":"Stay online, clear browser data, and reload this page."},"manifestUnavailable":{"en":"Offline cache failed."},"manifestObsolete":{"en":"Stay online, clear browser data, and reload this page."},"alreadyUpdated":{"en":"Offline Cache Ready"},"ready":{"en":"READY"},"error":{"en":"ERROR"},"stateChecking":{"en":"CHECKING"},"stateDownloading":{"en":"DOWNLOADING"}};
   var language='en';
   window.modxT=function(key){return (translations[key]&&translations[key][language])||key;};
   window.modxSetText=function(el,key){if(el){el.setAttribute('data-i18n-current',key);el.innerHTML=window.modxT(key);}};
-  function applyLanguage(){
-    document.documentElement.lang='en';
-    document.documentElement.dir='ltr';
-    document.querySelectorAll('[data-i18n]').forEach(function(el){el.innerHTML=window.modxT(el.getAttribute('data-i18n'));});
-    document.querySelectorAll('[data-i18n-current]').forEach(function(el){el.innerHTML=window.modxT(el.getAttribute('data-i18n-current'));});
-  }
-  applyLanguage();
+  document.querySelectorAll('[data-i18n]').forEach(function(el){el.innerHTML=window.modxT(el.getAttribute('data-i18n'));});
 })();
 </script>
 <script>
@@ -58,10 +79,7 @@
   var timeoutId=null;
 
   function setCached(value){
-    try {
-      if(value) localStorage.setItem('is900Cached','true');
-      else localStorage.setItem('is900Cached','false');
-    } catch(e) {}
+    try { localStorage.setItem('is900Cached', value ? 'true' : 'false'); } catch(e) {}
   }
   function setProgress(value){
     var p=Math.max(0,Math.min(100,value));
@@ -70,8 +88,7 @@
   }
   function setState(label,color){
     window.modxSetText(stateLabel,label);
-    statusDot.style.background=color;
-    statusDot.style.boxShadow='0 0 12px '+color;
+    if(statusDot){ statusDot.style.background=color; statusDot.style.boxShadow='0 0 12px '+color; }
   }
   function stopTimeout(){
     if(timeoutId!==null){clearTimeout(timeoutId);timeoutId=null;}
@@ -117,71 +134,24 @@
     }
     window.modxSetText(cacheStatus,'receiving');
   },false);
-  appCache.addEventListener('cached',function(){
-    openHost('installed');
-  },false);
-  appCache.addEventListener('noupdate',function(){
-    openHost('alreadyUpdated');
-  },false);
+  appCache.addEventListener('cached',function(){ openHost('installed'); },false);
+  appCache.addEventListener('noupdate',function(){ openHost('alreadyUpdated'); },false);
   appCache.addEventListener('updateready',function(){
     try{appCache.swapCache();}catch(e){}
     openHost('updated');
   },false);
-  appCache.addEventListener('error',function(){
-    fail('installationFailed','manifestFailed');
-  },false);
-  appCache.addEventListener('obsolete',function(){
-    fail('manifestUnavailable','manifestObsolete');
-  },false);
+  appCache.addEventListener('error',function(){ fail('installationFailed','manifestFailed'); },false);
+  appCache.addEventListener('obsolete',function(){ fail('manifestUnavailable','manifestObsolete'); },false);
 
-  // Handle a cache that completed before this script attached its listeners.
-  if(appCache.status===appCache.UPDATEREADY){
+  if(appCache.status===appCache.IDLE){ openHost('alreadyUpdated'); }
+  else if(appCache.status===appCache.UPDATEREADY){
     try{appCache.swapCache();}catch(e){}
-    openHost(window.modxT('updated'));
-  }else if(appCache.status===appCache.IDLE){
-    openHost('alreadyInstalled');
-  }else if(appCache.status===appCache.OBSOLETE){
-    fail('manifestUnavailable','manifestObsolete');
-  }else{
-    setState(appCache.status===appCache.DOWNLOADING?'stateDownloading':'stateChecking','#27b8ff');
-    progressLabel.textContent=window.modxT('installing');
-    window.modxSetText(cacheStatus,'keepOpen');
-    timeoutId=setTimeout(function(){
-      fail('timedOut','timeoutDetail');
-    },90000);
+    openHost('updated');
+  } else {
+    timeoutId=setTimeout(function(){ fail('installationFailed','manifestFailed'); }, 60000);
   }
 })();
 </script>
-
-<script>
-(function () {
-  var endpoint = "https://faramawi.goatcounter.com/count";
-  var storageKey = "p4jb_analytics_offline_v1";
-  function readQueue() { try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (e) { return []; } }
-  function writeQueue(queue) { try { if (queue.length) localStorage.setItem(storageKey, JSON.stringify(queue)); else localStorage.removeItem(storageKey); } catch (e) {} }
-  function queueOfflineVisit() {
-    var queue = readQueue();
-    queue.push({ path: location.pathname + location.search, title: document.title || "P4JB", referrer: document.referrer || "" });
-    if (queue.length > 500) queue = queue.slice(-500);
-    writeQueue(queue);
-  }
-  function flushQueue() {
-    if (!navigator.onLine) return;
-    var queue = readQueue();
-    function sendNext() {
-      if (!queue.length) { writeQueue([]); return; }
-      var hit = queue[0], pixel = new Image();
-      pixel.onload = function () { queue.shift(); writeQueue(queue); sendNext(); };
-      pixel.onerror = function () {};
-      pixel.src = endpoint + "?p=" + encodeURIComponent(hit.path) + "&t=" + encodeURIComponent(hit.title) + "&r=" + encodeURIComponent(hit.referrer) + "&rnd=" + Date.now() + "-" + Math.floor(Math.random() * 1000000);
-    }
-    sendNext();
-  }
-  if (!navigator.onLine) queueOfflineVisit();
-  window.addEventListener("online", flushQueue);
-  window.addEventListener("pageshow", function () { if (navigator.onLine) flushQueue(); });
-})();
-</script>
-<script data-goatcounter="https://faramawi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="../p4jb-ui-core.js?v=2.0"></script>
 </body>
 </html>
