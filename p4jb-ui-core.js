@@ -2,26 +2,23 @@
    P4JB UI CORE v2.0 — OFFICIAL LOGIC & AUTO-DETECTION ENGINE
    ========================================================= */
 (function () {
-  // 1. استعادة حالة Lite Mode
   var isLite = false;
   try { isLite = localStorage.getItem("p4jb_lite_mode") === "1"; } catch (e) {}
   if (isLite) document.body.classList.add("lite-mode");
 
-  // 2. استعادة حالة Auto-FW (الفتح التلقائي)
   var isAuto = true;
   try {
     if (localStorage.getItem("p4jb_auto_fw") === "0") isAuto = false;
   } catch (e) {}
 
-  // 3. فحص الجهاز ومؤقت الجلسة
   var ua = navigator.userAgent || "";
   var ps4Match = ua.match(/PlayStation 4\/([0-9]+\.[0-9]+)/i);
   var ps5Match = ua.match(/PlayStation 5\/([0-9]+\.[0-9]+)/i);
 
   var sysEl = document.getElementById("sys-ua");
   if (sysEl) {
-    if (ps4Match && ps4Match) sysEl.textContent = "PlayStation 4 — FW " + ps4Match;
-    else if (ps5Match && ps5Match) sysEl.textContent = "PlayStation 5 — FW " + ps5Match;
+    if (ps4Match && ps4Match[1]) sysEl.textContent = "PlayStation 4 — FW " + ps4Match[1];
+    else if (ps5Match && ps5Match[1]) sysEl.textContent = "PlayStation 5 — FW " + ps5Match[1];
     else sysEl.textContent = "Web Browser (" + (navigator.onLine ? "Online" : "Offline") + ")";
   }
 
@@ -36,7 +33,6 @@
     }, 1000);
   }
 
-  // 4. مزامنة أزرار التحكم
   function syncButtons() {
     var btnLite = document.getElementById("btn-lite");
     if (btnLite) {
@@ -74,10 +70,9 @@
     if (m) m.classList.remove("open");
   };
 
-  // 5. التوجيه التلقائي لسوفت وير البلايستيشن
   var btnDetect = document.getElementById("auto-fw-btn");
-  if (btnDetect && ps4Match && ps4Match) {
-    var fw = parseFloat(ps4Match);
+  if (btnDetect && ps4Match && ps4Match[1]) {
+    var fw = parseFloat(ps4Match[1]);
     var target = "#firmwares";
 
     if (fw >= 14.00 && fw <= 14.02) target = "./1400/index.html";
@@ -91,25 +86,24 @@
     if (target !== "#firmwares") {
       btnDetect.href = target;
       if (isAuto) {
-        btnDetect.textContent = "Detected PS4 " + ps4Match + " — Loading...";
+        btnDetect.textContent = "Detected PS4 " + ps4Match[1] + " — Loading...";
         setTimeout(function () {
           if (isAuto) window.location.href = target;
         }, 1500);
       } else {
-        btnDetect.textContent = "Detected PS4 " + ps4Match + " (Auto-Load Paused — Click to Open)";
+        btnDetect.textContent = "Detected PS4 " + ps4Match[1] + " (Auto-Load Paused — Click to Open)";
       }
     } else {
-      btnDetect.textContent = "PS4 FW " + ps4Match + " — Select Firmware Below";
+      btnDetect.textContent = "PS4 FW " + ps4Match[1] + " — Select Firmware Below";
     }
-  } else if (btnDetect && ps5Match && ps5Match) {
-    btnDetect.textContent = "PS5 FW " + ps5Match + " Detected";
+  } else if (btnDetect && ps5Match && ps5Match[1]) {
+    btnDetect.textContent = "PS5 FW " + ps5Match[1] + " Detected";
   } else if (btnDetect) {
     btnDetect.textContent = "Browse Firmware Library ↓";
   }
 
-  // 6. تأثير التموج واللمعان الزجاجي الموحد (الهيدر + الصندوق الرئيسي + الكروت)
-  var glassTargets = document.querySelectorAll(".glass-card, .core-hero, .core-header");
-  for (var i = 0; i < glassTargets.length; i++) {
+  var targets = document.querySelectorAll(".glass-card, .core-hero, .core-header");
+  for (var i = 0; i < targets.length; i++) {
     (function (el) {
       var glow = document.createElement("span");
       glow.className = "liquid-glow";
@@ -127,6 +121,6 @@
         glow.style.left = "50%";
         glow.style.top = "50%";
       });
-    })(glassTargets[i]);
+    })(targets[i]);
   }
 })();
