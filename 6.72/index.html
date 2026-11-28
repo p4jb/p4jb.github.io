@@ -211,228 +211,104 @@
     </script>
 </head>
 
-<body>
-    <div class="app">
-        <header class="bar">
-            <span><b>P4JB</b> // ps4 hosts</span>
-            <span class="bar-fw">fw 6.72 ready</span>
-        </header>
-
-        <main class="layout">
-            <p class="kicker">$ ./launch --fw-672</p>
-            <h1>FW <em>6.72</em> host</h1>
-            <p class="sub">Offline auto GoldHEN loader by PlayStation P4JB.</p>
-            <ul class="boot">
-                <li>[ <b>ok</b> ] exploit chain ready</li>
-                <li>[ <b>ok</b> ] offline cache ready</li>
-            </ul>
-
-            <div class="status">
-                <div id="progress">
-                    <div id="msgs">Ready to Jailbreak</div>
-                    <div class="status-meta">
-                        <span class="status-pass">Pass: <span id="passCounter">0</span></span>
-                        <span class="status-fail">Fail: <span id="failCounter">0</span></span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="controls" id="controls">
-                <div class="section-title">GoldHEN</div>
-                <div class="grid-goldhen">
-                    <button onclick="load_goldhen18()" onmouseover="msgs.innerHTML='GoldHEN v2.4b18.12 for 6.72 FW'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        GoldHEN v2.4b18.14
-                    </button>
-                    <button onclick="load_goldhen5()" onmouseover="msgs.innerHTML='GoldHEN v2.4b18.10 for 6.72 FW'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        GoldHEN v2.4b18.10
-                    </button>
-                </div>
-
-                <div class="section-title">Payloads</div>
-                <div class="grid">
-                    <button onclick="load_ftp()"
-                        onmouseover="msgs.innerHTML='FTP Server - Start FTP server for file access'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        FTP Server
-                    </button>
-                    <button onclick="load_ps4debug()" onmouseover="msgs.innerHTML='PS4Debug - Enable debugging features'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        PS4Debug
-                    </button>
-                    <button onclick="load_app2usb()"
-                        onmouseover="msgs.innerHTML='App2USB - Transfer applications to USB storage'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        App2USB
-                    </button>
-                    <button onclick="load_backup()" onmouseover="msgs.innerHTML='Backup - Backup system data to USB'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        Backup
-                    </button>
-                    <button onclick="load_restore()" onmouseover="msgs.innerHTML='Restore - Restore system data from USB'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        Restore
-                    </button>
-                    <button onclick="load_disableUpdates()"
-                        onmouseover="msgs.innerHTML='Disable Updates - Block system updates'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        Disable Updates
-                    </button>
-                    <button onclick="load_enableUpdates()"
-                        onmouseover="msgs.innerHTML='Enable Updates - Allow system updates'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        Enable Updates
-                    </button>
-                    <button onclick="load_rifRenamer()" onmouseover="msgs.innerHTML='RIF Renamer - Manage license files'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        RIF Renamer
-                    </button>
-                    <button onclick="load_appcacheInstall()"
-                        onmouseover="msgs.innerHTML='AppCache Install - Install application cache'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        AppCache Install
-                    </button>
-                    <button onclick="load_historyBlocker()"
-                        onmouseover="msgs.innerHTML='History Blocker - Block browser history tracking'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        History Blocker
-                    </button>
-                    <button onclick="load_pupDecrypt()"
-                        onmouseover="msgs.innerHTML='PUP Decrypt - Decrypt PS4 update files'"
-                        onmouseout="msgs.innerHTML='Ready to Jailbreak'">
-                        PUP Decrypt
-                    </button>
-                </div>
-            </div>
-
-            <a class="nodeplay" href="https://nodeplay.net/" target="_blank" rel="noopener">
-                <span><span class="np-label">Premium game servers</span><span class="np-name">Node<b>Play</b></span></span>
-                <span class="np-open">OPEN &#8599;</span>
-            </a>
-
-            <footer class="foot">
-                Author: <a href="https://t.me/sudoBlackArch">BlackArch</a> // Telegram: <a href="https://t.me/PlayStation_P4JB">PlayStation P4JB</a>
-            </footer>
-        </main>
+<body class="crystal-dashboard">
+<div class="core-container">
+  <header class="core-header">
+    <a class="brand" href="../index.html">
+      <div class="brand-badge">P4</div>
+      <div class="brand-text">
+        <strong>P4JB <span style="color:#00e5ff;font-size:12px">v2.0</span></strong>
+        <small>FW 6.72 READY</small>
+      </div>
+    </a>
+    <div class="core-actions">
+      <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+      <a class="pill-btn" href="../support.html">♡ Support</a>
+      <a class="pill-btn active" href="../index.html">← All Firmwares</a>
     </div>
-    <script>
-        function getScript(source, callback) {
-            var gs = document.createElement('script');
-            gs.src = source;
-            gs.onload = callback;
-            gs.async = false;
-            document.body.appendChild(gs);
-        }
-        function loadScript2() { getScript("pl_loader.js", function () { }); }
-        function loadScript1() { getScript(PLfile, function () { setTimeout(loadScript2, 500); }); }
+  </header>
 
-        if (localStorage.passcount == null) localStorage.passcount = 0;
-        if (localStorage.failcount == null) localStorage.failcount = 0;
-        if (window.passCounter) passCounter.innerHTML = localStorage.passcount;
-        if (window.failCounter) failCounter.innerHTML = localStorage.failcount;
+  <main>
+    <section class="core-hero">
+      <div class="eyebrow">$ ./launch --fw-672</div>
+      <h1>FW <span style="color:#00e5ff;">6.72</span> Host</h1>
+      <p>Offline auto GoldHEN loader powered by P4JB UI Core.</p>
+      <ul class="boot-list">
+        <li>[ <b>OK</b> ] Exploit chain ready</li>
+        <li>[ <b>OK</b> ] Offline cache ready</li>
+      </ul>
+    </section>
 
-        if (!window.msgs2) window.msgs2 = msgs;
-        if (!window.msgs3) window.msgs3 = msgs;
+    <section class="status-panel">
+      <div class="panel-head">
+        <span>JAILBREAK STATUS</span>
+        <span>FW 6.72 ENGINE</span>
+      </div>
+      <div id="progress">
+        <div id="msgs" class="notification" style="font-weight:700; color:#8edcff;">Ready to Jailbreak</div>
+        <div class="status-meta">
+          <span class="status-pass">Pass: <strong id="passCounter">0</strong></span>
+          <span class="status-fail">Fail: <strong id="failCounter">0</strong></span>
+        </div>
+      </div>
+    </section>
 
-        function load_goldhen18() {
-            msgs.innerHTML = "Loading GoldHEN v2.4b18.12 ...";
-            LoadedMSG = "GoldHEN v2.4b18.14 Loaded ✔";
-            PLfile = "goldhen.bin";
-            setTimeout(jailbreak, 500);
-        }
+    <section class="controls" id="controls">
+      <div class="section-title"><span>GOLDHEN</span><span>PRIMARY PAYLOADS</span></div>
+      <div class="grid-goldhen">
+        <button onclick="load_goldhen18()" onmouseover="msgs.innerHTML='GoldHEN v2.4b18.14 for 6.72 FW'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">★ GoldHEN v2.4b18.14</button>
+        <button onclick="load_goldhen5()" onmouseover="msgs.innerHTML='GoldHEN v2.4b18.10 for 6.72 FW'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">GoldHEN v2.4b18.10</button>
+      </div>
 
-        function load_goldhen5() {
-            msgs.innerHTML = "Loading GoldHEN v2.4b18.10 ...";
-            LoadedMSG = "GoldHEN v2.4b18.10 Loaded ✔";
-            PLfile = "goldhen10.bin";
-            setTimeout(jailbreak, 500);
-        }
+      <div class="section-title"><span>UTILITY PAYLOADS</span><span>SELECT TOOL</span></div>
+      <div class="grid">
+        <button onclick="load_ftp()" onmouseover="msgs.innerHTML='FTP Server - Start FTP server for file access'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">FTP Server</button>
+        <button onclick="load_ps4debug()" onmouseover="msgs.innerHTML='PS4Debug - Enable debugging features'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">PS4Debug</button>
+        <button onclick="load_app2usb()" onmouseover="msgs.innerHTML='App2USB - Transfer applications to USB storage'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">App2USB</button>
+        <button onclick="load_backup()" onmouseover="msgs.innerHTML='Backup - Backup system data to USB'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">Backup</button>
+        <button onclick="load_restore()" onmouseover="msgs.innerHTML='Restore - Restore system data from USB'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">Restore</button>
+        <button onclick="load_disableUpdates()" onmouseover="msgs.innerHTML='Disable Updates - Block system updates'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">Disable Updates</button>
+        <button onclick="load_enableUpdates()" onmouseover="msgs.innerHTML='Enable Updates - Allow system updates'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">Enable Updates</button>
+        <button onclick="load_rifRenamer()" onmouseover="msgs.innerHTML='RIF Renamer - Manage license files'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">RIF Renamer</button>
+        <button onclick="load_appcacheInstall()" onmouseover="msgs.innerHTML='AppCache Install - Install application cache'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">AppCache Install</button>
+        <button onclick="load_historyBlocker()" onmouseover="msgs.innerHTML='History Blocker - Block browser history tracking'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">History Blocker</button>
+        <button onclick="load_pupDecrypt()" onmouseover="msgs.innerHTML='PUP Decrypt - Decrypt PS4 update files'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">PUP Decrypt</button>
+      </div>
+    </section>
+  </main>
 
-        function load_ftp() {
-            msgs.innerHTML = "Loading FTP Server ...";
-            LoadedMSG = "FTP Server Loaded ✔";
-            PLfile = "ftp.bin";
-            loadScript1();
-        }
+  <footer class="core-footer">
+    <span><strong>P4JB v2.0</strong> — Author: <a href="https://t.me/sudoBlackArch" style="color:#8edcff;text-decoration:none;">BlackArch</a> // Telegram: <a href="https://t.me/PlayStation_P4JB" style="color:#8edcff;text-decoration:none;">PlayStation P4JB</a></span>
+    <span>© 2026 P4JB. All rights reserved.</span>
+  </footer>
+</div>
 
-        function load_ps4debug() {
-            msgs.innerHTML = "Loading PS4Debug ...";
-            LoadedMSG = "PS4Debug Loaded ✔";
-            PLfile = "ps4debug.bin";
-            loadScript1();
-        }
+<script>
+  function getScript(source, callback) { var gs = document.createElement('script'); gs.src = source; gs.onload = callback; gs.async = false; document.body.appendChild(gs); }
+  function loadScript2() { getScript("pl_loader.js", function () {}); }
+  function loadScript1() { getScript(PLfile, function () { setTimeout(loadScript2, 500); }); }
+  if (localStorage.passcount == null) localStorage.passcount = 0;
+  if (localStorage.failcount == null) localStorage.failcount = 0;
+  if (window.passCounter) passCounter.innerHTML = localStorage.passcount;
+  if (window.failCounter) failCounter.innerHTML = localStorage.failcount;
+  if (!window.msgs2) window.msgs2 = msgs;
+  if (!window.msgs3) window.msgs3 = msgs;
 
-        function load_app2usb() {
-            msgs.innerHTML = "Loading App2USB ...";
-            LoadedMSG = "App2USB Loaded ✔";
-            PLfile = "app2usb.bin";
-            loadScript1();
-        }
-
-        function load_backup() {
-            msgs.innerHTML = "Loading Backup ...";
-            LoadedMSG = "Backup Loaded ✔";
-            PLfile = "backup.bin";
-            loadScript1();
-        }
-
-        function load_restore() {
-            msgs.innerHTML = "Loading Restore ...";
-            LoadedMSG = "Restore Loaded ✔";
-            PLfile = "restore.bin";
-            loadScript1();
-        }
-
-        function load_disableUpdates() {
-            msgs.innerHTML = "Loading Disable Updates ...";
-            LoadedMSG = "Disable Updates Loaded ✔";
-            PLfile = "disable-updates.bin";
-            loadScript1();
-        }
-
-        function load_enableUpdates() {
-            msgs.innerHTML = "Loading Enable Updates ...";
-            LoadedMSG = "Enable Updates Loaded ✔";
-            PLfile = "enable-updates.bin";
-            loadScript1();
-        }
-
-        function load_rifRenamer() {
-            msgs.innerHTML = "Loading RIF Renamer ...";
-            LoadedMSG = "RIF Renamer Loaded ✔";
-            PLfile = "rif-renamer.bin";
-            loadScript1();
-        }
-
-        function load_appcacheInstall() {
-            msgs.innerHTML = "Loading AppCache Install ...";
-            LoadedMSG = "AppCache Install Loaded ✔";
-            PLfile = "appcache-install.bin";
-            loadScript1();
-        }
-
-        function load_historyBlocker() {
-            msgs.innerHTML = "Loading History Blocker ...";
-            LoadedMSG = "History Blocker Loaded ✔";
-            PLfile = "history-blocker.bin";
-            loadScript1();
-        }
-        function load_pupDecrypt() {
-            msgs.innerHTML = "Loading PUP Decrypt ...";
-            LoadedMSG = "PUP Decrypt Loaded ✔";
-            PLfile = "pup-decrypt.bin";
-            loadScript1();
-        }
-                // Auto-Load GoldHEN v2.4b18.14 when offline cache is ready
-        window.addEventListener("load", function () {
-            var cacheStatus = window.applicationCache ? window.applicationCache.status : 0;
-            // لو الكاش متثبت وجاهز أوفلاين هيشغل GoldHEN تلقائياً بعد ثانيتين
-            if (cacheStatus === 1 || !navigator.onLine) {
-                setTimeout(function () {
-                    load_goldhen18();
-                }, 2000);
-            }
-        });
-
-    </script>
+  function load_goldhen18() { msgs.innerHTML = "Loading GoldHEN v2.4b18.14 ..."; LoadedMSG = "GoldHEN v2.4b18.14 Loaded ✔"; PLfile = "goldhen.bin"; setTimeout(jailbreak, 500); }
+  function load_goldhen5() { msgs.innerHTML = "Loading GoldHEN v2.4b18.10 ..."; LoadedMSG = "GoldHEN v2.4b18.10 Loaded ✔"; PLfile = "goldhen10.bin"; setTimeout(jailbreak, 500); }
+  function load_ftp() { msgs.innerHTML = "Loading FTP Server ..."; LoadedMSG = "FTP Server Loaded ✔"; PLfile = "ftp.bin"; loadScript1(); }
+  function load_ps4debug() { msgs.innerHTML = "Loading PS4Debug ..."; LoadedMSG = "PS4Debug Loaded ✔"; PLfile = "ps4debug.bin"; loadScript1(); }
+  function load_app2usb() { msgs.innerHTML = "Loading App2USB ..."; LoadedMSG = "App2USB Loaded ✔"; PLfile = "app2usb.bin"; loadScript1(); }
+  function load_backup() { msgs.innerHTML = "Loading Backup ..."; LoadedMSG = "Backup Loaded ✔"; PLfile = "backup.bin"; loadScript1(); }
+  function load_restore() { msgs.innerHTML = "Loading Restore ..."; LoadedMSG = "Restore Loaded ✔"; PLfile = "restore.bin"; loadScript1(); }
+  function load_disableUpdates() { msgs.innerHTML = "Loading Disable Updates ..."; LoadedMSG = "Disable Updates Loaded ✔"; PLfile = "disable-updates.bin"; loadScript1(); }
+  function load_enableUpdates() { msgs.innerHTML = "Loading Enable Updates ..."; LoadedMSG = "Enable Updates Loaded ✔"; PLfile = "enable-updates.bin"; loadScript1(); }
+  function load_rifRenamer() { msgs.innerHTML = "Loading RIF Renamer ..."; LoadedMSG = "RIF Renamer Loaded ✔"; PLfile = "rif-renamer.bin"; loadScript1(); }
+  function load_appcacheInstall() { msgs.innerHTML = "Loading AppCache Install ..."; LoadedMSG = "AppCache Install Loaded ✔"; PLfile = "appcache-install.bin"; loadScript1(); }
+  function load_historyBlocker() { msgs.innerHTML = "Loading History Blocker ..."; LoadedMSG = "History Blocker Loaded ✔"; PLfile = "history-blocker.bin"; loadScript1(); }
+  function load_pupDecrypt() { msgs.innerHTML = "Loading PUP Decrypt ..."; LoadedMSG = "PUP Decrypt Loaded ✔"; PLfile = "pup-decrypt.bin"; loadScript1(); }
+</script>
+<script src="../p4jb-ui-core.js?v=2.0"></script>
+<script data-goatcounter="https://goatcounter.com" async src="https://zgo.at"></script>
+</body>
+</html>
