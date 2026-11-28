@@ -1,41 +1,79 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050811">
-<title>P4JB — سجل الإصدارات</title>
-<link rel="stylesheet" href="/p4jb-liquid.css?v=fast-60fps">
-<style>
-  body{font-family:inherit}
-  .release-wrap{width:min(900px,calc(100% - 32px));margin:28px auto}
-  .release-card{padding:clamp(22px,5vw,44px);border:1px solid rgba(255,255,255,.22);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-  .release-meta{color:#9edcff;font-size:12px;letter-spacing:1px}
-  .release-card h1{font-size:clamp(30px,5vw,48px);margin:12px 0}
-  .release-card p,.release-card li{line-height:1.9}
-  .release-card ul{padding-right:22px}
-  .release-link{display:inline-block;margin-top:18px;text-decoration:none}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050a18">
+<title>P4JB v2.0 — Changelog & Updates</title>
+<link rel="stylesheet" href="./p4jb-ui-core.css?v=2.0">
 </head>
 <body class="crystal-dashboard">
-<main class="release-wrap">
-<section class="release-card">
-<div class="release-meta">P4JB / RELEASE HISTORY</div>
-<h1>P4JB v1.02</h1>
-<p><strong>تاريخ الإصدار: 24 نوفمبر 2026</strong></p>
-<p>إصدار P4JB بهوية بصرية أكثر اتساقًا وتجربة Liquid Glass محسّنة.</p>
-<h2>أبرز التحديثات</h2>
-<ul>
-<li>تحسين الهوية البصرية لـ P4JB.</li>
-<li>توحيد تصميم Liquid Glass عبر الواجهة.</li>
-<li>تحسين عرض كروت مكتبة السوفت وير.</li>
-<li>تحسينات وتعديلات عامة على الواجهة.</li>
-</ul>
-<p><a class="release-link" href="./index.html">العودة إلى الصفحة الرئيسية</a></p>
-<hr>
-<p><strong>P4JB — Enjoy the Ultimate PS4 Experience</strong></p>
-<p>© 2026 P4JB. جميع الحقوق محفوظة.</p>
-</section>
-</main>
+
+<div class="core-container">
+  <header class="core-header">
+    <a class="brand" href="./index.html">
+      <div class="brand-badge">P4</div>
+      <div class="brand-text">
+        <strong>P4JB <span style="color:#00e5ff;font-size:12px">v2.0</span></strong>
+        <small>POWERED BY P4JB UI CORE</small>
+      </div>
+    </a>
+    <div class="core-actions">
+      <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+      <a class="pill-btn active" href="./index.html">← Back to Host</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="core-hero">
+      <div class="eyebrow">✦ RELEASE HISTORY</div>
+      <h1>P4JB v2.0 Changelog</h1>
+      <p>Official updates, engine improvements, and payload additions across all supported PS4 firmwares.</p>
+    </section>
+
+    <div class="grid-title">
+      <span>VERSION 2.0 (CURRENT OFFICIAL RELEASE)</span>
+      <span>UNIFIED CORE</span>
+    </div>
+
+    <section class="fw-grid">
+      <div class="glass-card" style="display:block; cursor:default;">
+        <div class="card-info">
+          <strong>✦ P4JB UI Core v2.0 Engine</strong>
+          <small>Unified interface across all pages with Liquid Glass sheen, cursor glow, and D-Pad focus animations.</small>
+        </div>
+      </div>
+
+      <div class="glass-card" style="display:block; cursor:default;">
+        <div class="card-info">
+          <strong>⚡ Smart Auto-Firmware Detection</strong>
+          <small>Instant PS4 firmware detection with automatic redirection and an on/off toggle in the header.</small>
+        </div>
+      </div>
+
+      <div class="glass-card" style="display:block; cursor:default;">
+        <div class="card-info">
+          <strong>🚀 Lite Performance Mode</strong>
+          <small>One-click blur toggle saved locally to maximize WebKit memory stability on older PS4 Fat consoles.</small>
+        </div>
+      </div>
+
+      <div class="glass-card" style="display:block; cursor:default;">
+        <div class="card-info">
+          <strong>📦 Service Worker Offline Cache</strong>
+          <small>Automatic cache management for instant offline loading and seamless version updates.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="core-footer">
+    <span><strong>P4JB v2.0</strong> — Powered by P4JB UI Core</span>
+    <span>© 2026 P4JB. All rights reserved.</span>
+  </footer>
+</div>
+
+<script src="./p4jb-ui-core.js?v=2.0"></script>
+<script data-goatcounter="https://goatcounter.com" async src="https://zgo.at"></script>
 </body>
 </html>
