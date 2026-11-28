@@ -1,149 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" manifest="cache.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050811">
-<meta name="description" content="P4JB — PlayStation 4 Homebrew Host.">
-<title>P4JB — PS4 Host</title>
-<link rel="stylesheet" href="/p4jb-liquid.css?v=fast-60fps">
+<meta name="description" content="P4JB v2.0 — Official PlayStation 4 Homebrew Host.">
+<title>P4JB v2.0 — PS4 Host</title>
+<link rel="stylesheet" href="./p4jb-ui-core.css?v=2.0">
 </head>
 <body class="crystal-dashboard">
-<header class="crystal-header">
-  <a class="crystal-brand" href="./" aria-label="P4JB Home">
-    <span class="crystal-brand-copy"><strong>P4JB</strong><small>PS4 HOMEBREW HOST</small></span>
-  </a>
-  <div class="crystal-welcome" role="status"><span>✦ Welcome to P4JB</span></div>
-  <div class="crystal-header-right">
-    <a class="btn" href="./support.html" aria-label="Support and Help">? Support</a>
-    <div class="crystal-goldhen"><strong id="cache-badge">READY</strong></div>
-  </div>
-</header>
-
-<main class="crystal-main">
-  <section class="crystal-hero">
-    <div class="crystal-hero-copy">
-      <div class="eyebrow">P4JB / PLAYSTATION 4</div>
-      <div class="eyebrow" aria-label="Host version">VERSION 1.02</div>
-      <h1 class="firmware-title">Choose firmware.</h1>
-      <p>Fast offline host for PS4 firmware tools. Select your version below.</p>
-      <div style="margin-top:14px">
-        <a id="auto-fw-btn" class="btn" href="#firmwares" style="border-color:#00a8ff;background:#13203b">
-          Detecting System...
-        </a>
-      </div>
+<!-- P4JB v2.0 Homebrew Host Dashboard -->
+<div class="core-container">
+  <header class="core-header">
+    <a class="brand" href="./">
+      <strong>P4JB v2.0</strong>
+    </a>
+    <div class="core-actions">
+      <button class="pill-btn active" id="btn-auto" onclick="toggleAuto()">⚡ Auto-FW: ON</button>
+      <button class="pill-btn" onclick="openModal('fix-modal')">? Fix Issues</button>
+      <button class="pill-btn" onclick="openModal('changelog-modal')">✦ v2.0 Notes</button>
+      <a class="pill-btn" href="./support.html">♡ Support</a>
     </div>
-  </section>
-
-  <div class="crystal-library-title"><strong>FIRMWARE LIBRARY</strong><span>SELECT YOUR SYSTEM VERSION</span></div>
-  <section class="crystal-firmware-grid" id="firmwares" aria-label="Available firmware caches">
-<a class="crystal-fw-card" href="./1400/index.html" autofocus>
-  <span class="crystal-ps-disc" aria-hidden="true">PS4</span>
-  <span class="crystal-fw-copy">
-    <strong>FW 14.00 - 14.02</strong>
-    <small>Afterglow GoldHEN / offline host</small>
-  </span>
-  <span class="crystal-arrow" aria-hidden="true">›</span>
-</a>    <a class="crystal-fw-card" href="./13.52/index.html">
-      <span class="crystal-ps-disc" aria-hidden="true">PS4</span>
-      <span class="crystal-fw-copy"><strong>FW 13.02–13.52</strong><small>SlopKit GoldHEN // offline host</small></span>
-      <span class="crystal-arrow" aria-hidden="true">›</span>
-    </a>
-    <a class="crystal-fw-card" href="./13.00/index.html">
-      <span class="crystal-ps-disc" aria-hidden="true">PS4</span>
-      <span class="crystal-fw-copy"><strong>FW 11.00–12.02 / 12.50–13.00</strong><small>SlopKit WebKit // current build</small></span>
-      <span class="crystal-arrow" aria-hidden="true">›</span>
-    </a>
-    <a class="crystal-fw-card" href="./900/version-selector.html">
-      <span class="crystal-ps-disc" aria-hidden="true">PS4</span>
-      <span class="crystal-fw-copy"><strong>FW 9.00–9.60</strong><small>PSFree / Lapse // GoldHEN host</small></span>
-      <span class="crystal-arrow" aria-hidden="true">›</span>
-    </a>
-    <a class="crystal-fw-card" href="./7.00/version-selector.html">
-      <span class="crystal-ps-disc" aria-hidden="true">PS4</span>
-      <span class="crystal-fw-copy"><strong>FW 7.00–8.52</strong><small>PSFree / Lapse // GoldHEN host</small></span>
-      <span class="crystal-arrow" aria-hidden="true">›</span>
-    </a>
-       <a class="crystal-fw-card" href="css/version-selector.html">
-      <span class="crystal-ps-disc" aria-hidden="true">PS4</span>
-      <span class="crystal-fw-copy"><strong>FW 6.00–11.02</strong><small>CSSFontFace // GoldHEN host</small></span>
-      <span class="crystal-arrow" aria-hidden="true">›</span>
-    </a>
-    <a class="crystal-fw-card" href="./6.72/cache.html">
-      <span class="crystal-ps-disc" aria-hidden="true">PS4</span>
-      <span class="crystal-fw-copy"><strong>FW 6.72</strong><small>Dedicated host // utility payloads</small></span>
-      <span class="crystal-arrow" aria-hidden="true">›</span>
-    </a>
-    <a class="crystal-fw-card" href="./5.05/cache.html">
-      <span class="crystal-ps-disc" aria-hidden="true">PS4</span>
-      <span class="crystal-fw-copy"><strong>FW 5.05</strong><small>Dedicated host // utility payloads</small></span>
-      <span class="crystal-arrow" aria-hidden="true">›</span>
-    </a>
-  </section>
-
-</main>
-
-<footer class="crystal-footer" id="host-status">
-  <div class="crystal-footer-project"><strong>P4JB</strong> <small>— Enjoy the Ultimate PS4 Experience</small></div>
-  <div class="crystal-copyright">© 2026 P4JB. All rights reserved.</div>
-</footer>
-<script src="app.js" defer></script>
-<script data-goatcounter="https://faramawi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>
-(function () {
-  var endpoint = "https://faramawi.goatcounter.com/count";
-  var storageKey = "p4jb_analytics_offline_v1";
-
-  function readQueue() {
-    try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); }
-    catch (e) { return []; }
-  }
-
-  function writeQueue(queue) {
-    try {
-      if (queue.length) localStorage.setItem(storageKey, JSON.stringify(queue));
-      else localStorage.removeItem(storageKey);
-    } catch (e) {}
-  }
-
-  function queueOfflineVisit() {
-    var queue = readQueue();
-    queue.push({
-      path: location.pathname + location.search,
-      title: document.title || "P4JB",
-      referrer: document.referrer || ""
-    });
-    if (queue.length > 500) queue = queue.slice(-500);
-    writeQueue(queue);
-  }
-
-  function flushQueue() {
-    if (!navigator.onLine) return;
-    var queue = readQueue();
-    function sendNext() {
-      if (!queue.length) { writeQueue([]); return; }
-      var hit = queue[0];
-      var pixel = new Image();
-      pixel.onload = function () {
-        queue.shift();
-        writeQueue(queue);
-        sendNext();
-      };
-      pixel.onerror = function () {};
-      pixel.src = endpoint + "?p=" + encodeURIComponent(hit.path) +
-        "&t=" + encodeURIComponent(hit.title) +
-        "&r=" + encodeURIComponent(hit.referrer) +
-        "&rnd=" + Date.now() + "-" + Math.floor(Math.random() * 1000000);
-    }
-    sendNext();
-  }
-
-  if (!navigator.onLine) queueOfflineVisit();
-  window.addEventListener("online", flushQueue);
-  window.addEventListener("pageshow", function () {
-    if (navigator.onLine) flushQueue();
-  });
-})();
-</script>
+  </header>
+  <main>
+    <section class="core-hero">
+      <h1>Choose firmware.</h1>
+      <p>Fast offline host for PS4 firmware tools and GoldHEN.</p>
+    </section>
+    <section class="fw-grid" id="firmwares">
+      <a class="glass-card" href="./1400/index.html"><strong>FW 14.00 – 14.02</strong></a>
+      <a class="glass-card" href="./13.52/index.html"><strong>FW 13.02 – 13.52</strong></a>
+      <a class="glass-card" href="./13.00/index.html"><strong>FW 11.00 – 13.00</strong></a>
+      <a class="glass-card" href="./900/version-selector.html"><strong>FW 9.00 – 9.60</strong></a>
+      <a class="glass-card" href="./7.00/version-selector.html"><strong>FW 7.00 – 8.52</strong></a>
+      <a class="glass-card" href="./6.72/cache.html"><strong>FW 6.72</strong></a>
+      <a class="glass-card" href="./5.05/cache.html"><strong>FW 5.05</strong></a>
+    </section>
+  </main>
+</div>
+<script src="./p4jb-ui-core.js?v=2.0"></script>
 </body>
 </html>
