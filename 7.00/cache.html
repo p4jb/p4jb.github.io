@@ -3,33 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eaf2fb">
-<title>P4JB // PS4 7.00-8.52 HOST / CACHE / 2.4B18.14</title>
-
-
-<link rel="stylesheet" href="/p4jb-liquid.css?v=ios26-r1">
+<meta name="theme-color" content="#050a18">
+<title>P4JB v2.0 // PS4 7.00-8.52 HOST / CACHE</title>
+<link rel="stylesheet" href="../p4jb-ui-core.css?v=2.0">
 </head>
-<body>
-<div class="shell">
-<header class="topbar">
-  <div class="brand"><div>P4JB<small>PLAYSTATION 4 HOST</small></div></div>
-  <div class="fw">FIRMWARE&nbsp; 7.00–8.52</div>
-  
+<body class="crystal-dashboard">
+<div class="core-container">
+<header class="core-header">
+  <a class="brand" href="../index.html">
+    <div class="brand-badge">P4</div>
+    <div class="brand-text"><strong>P4JB <span style="color:#00e5ff;font-size:12px">v2.0</span></strong><small>FIRMWARE 7.00–8.52 CACHE</small></div>
+  </a>
+  <div class="core-actions">
+    <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+    <a class="pill-btn active" href="../index.html">← All Firmwares</a>
+  </div>
 </header>
 <main>
-  <div class="eyebrow" data-i18n="command">$ ./cache --install</div>
-  <h1 data-i18n="heading">Loading <span>offline cache</span></h1>
-  <ul class="boot"><li>[ <b>ok</b> ] <span data-i18n="bootReady">psfree 1.7 chain ready</span></li><li>[ <b>ok</b> ] <span data-i18n="bootDownload">downloading host files</span></li></ul>
-  <section class="panel" aria-live="polite">
-    <div class="state" hidden><i class="dot" id="statusDot"></i><span id="stateLabel" data-i18n="initializing">INITIALIZING</span></div>
+  <section class="core-hero">
+    <div class="eyebrow" data-i18n="command">$ ./cache --install</div>
+    <h1 data-i18n="heading">Loading <span style="color:#00e5ff;">offline cache</span></h1>
+    <ul class="boot-list"><li>[ <b>OK</b> ] <span data-i18n="bootReady">psfree 1.7 chain ready</span></li><li>[ <b>OK</b> ] <span data-i18n="bootDownload">downloading host files</span></li></ul>
+  </section>
+  <section class="status-panel" aria-live="polite">
+    <div class="panel-head"><span>CACHE DEPLOYMENT</span><span id="stateLabel" data-i18n="initializing">INITIALIZING</span></div>
+    <div class="state" hidden><i class="dot" id="statusDot"></i></div>
     <div class="progress-meta"><span></span><span id="progressText">0%</span></div>
     <div class="track"><div id="myBar"></div></div>
     <div id="progress" data-i18n="loadingWait">Loading.. Please Wait !!!</div>
     <div id="cacheStatus" data-i18n="initializingCache">Initializing cache system...</div>
   </section>
 </main>
-<footer class="modx-copyright"><span>© 2026 P4JB — Built for the PlayStation 4 community. All Rights Reserved.</span><span>Designed with passion. Powered by the community.</span></footer>
+<footer class="core-footer">
+  <span><strong>P4JB v2.0</strong> — Built for the PlayStation 4 community</span>
+  <span>© 2026 P4JB. All rights reserved.</span>
+</footer>
 </div>
+<script src="../p4jb-ui-core.js?v=2.0"></script>
 <script>
 (function(){
   var translations={"command":{"en":"$ ./cache --install"},"heading":{"en":"Loading <em>offline cache</em>"},"intro":{"en":"Preparing the P4JB host for offline use. Keep the PS4 browser open and connected to the internet until the cache process finishes."},"cacheTitle":{"en":"CACHE DEPLOYMENT"},"initializing":{"en":"INITIALIZING"},"downloadProgress":{"en":"Download progress"},"starting":{"en":"Loading.. Please Wait !!!"},"waiting":{"en":"Initializing cache system..."},"check":{"en":"01 / CHECK"},"checkManifest":{"en":"Check cache manifest"},"sync":{"en":"02 / SYNC"},"downloadResources":{"en":"Download host resources"},"readyStep":{"en":"03 / READY"},"openHost":{"en":"Open offline host"},"notice":{"en":"Do not close this page or turn off the console during cache installation. The host will open automatically when caching is complete."},"project":{"en":"P4JB HOST PROJECT"},"cacheSystem":{"en":"CACHE SYSTEM"},"cacheUpdate":{"en":"CACHE UPDATE"},"bootReady":{"en":"psfree 1.7 chain ready"},"bootDownload":{"en":"downloading host files"},"loadingWait":{"en":"Loading.. Please Wait !!!"},"initializingCache":{"en":"Initializing cache system..."},"checking":{"en":"Checking host files..."},"contacting":{"en":"Initializing cache system..."},"installing":{"en":"Page Caching Started!!"},"downloading":{"en":"Downloading host files. Do not close the browser."},"receiving":{"en":"Downloading host files..."},"installed":{"en":"Page Cached Successfully!!!"},"updated":{"en":"Cache Updated Successfully!!!"},"upToDate":{"en":"Offline Cache Ready"},"opening":{"en":"Opening the cached host..."},"completeOpen":{"en":"Opening the cached host..."},"unavailable":{"en":"Offline cache is not supported by this browser."},"openPS4":{"en":"Open this page in the PS4 browser."},"failed":{"en":"Offline cache failed."},"stayOnline":{"en":"Stay online, clear browser data, and reload this page."},"cacheEngineUnavailable":{"en":"Cache engine unavailable."},"supportedBrowser":{"en":"Open this page in the PS4 browser that supports Application Cache."},"checkingUpdates":{"en":"Checking for host updates..."},"manifestContact":{"en":"Initializing cache system..."},"downloadingResources":{"en":"Downloading host files. Do not close the browser."},"installationFailed":{"en":"Offline cache failed."},"manifestFailed":{"en":"Stay online, clear browser data, and reload this page."},"manifestUnavailable":{"en":"Offline cache failed."},"manifestObsolete":{"en":"Stay online, clear browser data, and reload this page."},"manifestCouldNotUse":{"en":"Stay online, clear browser data, and reload this page."},"alreadyInstalled":{"en":"Offline Cache Ready"},"alreadyUpdated":{"en":"Offline Cache Ready"},"timedOut":{"en":"Offline cache failed."},"timeoutDetail":{"en":"Stay online, clear browser data, and reload this page."},"keepOpen":{"en":"Downloading host files. Do not close the browser."},"ready":{"en":"READY"},"error":{"en":"ERROR"},"stateChecking":{"en":"CHECKING"},"stateDownloading":{"en":"DOWNLOADING"}};

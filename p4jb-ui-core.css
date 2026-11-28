@@ -124,6 +124,16 @@ body.crystal-dashboard {
 .eyebrow { color: #6ec6ff; font-size: 11px; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; }
 .core-hero h1 { font-size: clamp(28px, 5vw, 42px); letter-spacing: -1px; margin-bottom: 8px; }
 .core-hero p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+.boot-list {
+  list-style: none;
+  margin: 14px 0 0;
+  color: #b8d8f8;
+  font-size: 13px;
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+}
+.boot-list b { color: #00e5ff; }
 
 .detect-banner {
   display: inline-block;
