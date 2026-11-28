@@ -3,32 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>P4JB // PS4 13.02–13.52 GOLDHEN</title>
-
-
-
-<link rel="stylesheet" href="/P4JB-liquid.css?v=ios26-r1">
+<meta name="theme-color" content="#050a18">
+<title>P4JB v2.0 // PS4 13.02–13.52 GOLDHEN</title>
+<link rel="stylesheet" href="../p4jb-ui-core.css?v=2.0">
+<style>
+  #state { font-size: 16px; font-weight: 800; color: #00e5ff; margin-bottom: 12px; }
+  #state.warn { color: #facc15; }
+  #state.bad { color: #f87171; }
+  #out {
+    background: rgba(2, 8, 22, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 16px;
+    font: 12.5px/1.65 Consolas, "Liberation Mono", monospace;
+    color: #d8ecff;
+    max-height: 440px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  #out .ok { color: #4ade80; font-weight: 700; }
+  #out .warn { color: #facc15; }
+  #out .bad { color: #f87171; font-weight: 700; }
+</style>
 </head>
-<body>
-<div class="app">
-        <header class="bar">
-            <span><b>P4JB</b> // ps4 hosts</span>
-            <span class="bar-chain">slopkit chain</span>
-        </header>
+<body class="crystal-dashboard">
 
-        <div id="state">loading jailbreak...</div>
-        <div id="out"></div>
+<div class="core-container">
+  <header class="core-header">
+    <a class="brand" href="../index.html">
+      <div class="brand-badge">P4</div>
+      <div class="brand-text">
+        <strong>P4JB <span style="color:#00e5ff;font-size:12px">v2.0</span></strong>
+        <small>SLOPKIT CHAIN · FW 13.02–13.52</small>
+      </div>
+    </a>
+    <div class="core-actions">
+      <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+      <a class="pill-btn" href="../support.html">♡ Support</a>
+      <a class="pill-btn active" href="../index.html">← All Firmwares</a>
     </div>
+  </header>
+
+  <main>
+    <section class="status-panel">
+      <div class="panel-head">
+        <span>JAILBREAK EXECUTION LOG</span>
+        <span>SLOPKIT + GOLDHEN</span>
+      </div>
+      <div id="state">loading jailbreak...</div>
+      <div id="out">Initializing SlopKit exploit chain...</div>
+    </section>
+  </main>
+
+  <footer class="core-footer">
+    <span><strong>P4JB v2.0</strong> — Built for the PlayStation 4 community</span>
+    <span>© 2026 P4JB. All rights reserved.</span>
+  </footer>
+</div>
+
 <script type="module">import "./jb.js";</script>
 <script>
-// P4JB: bounded auto-reload when the primitive gives up.
-// Repeated placement misses mean this page-load heap layout does not suit
-// the groom, and only a fresh load reshuffles it. The chain reports ceiling
-// exhaustion as "attempt-ceiling" in the visible log; on sight, reload up
-// to 2 times, then stop and leave the failure visible for manual retry.
-// The budget write must verifiably persist, otherwise a broken
-// sessionStorage would loop forever -- fail closed instead.
-// Upstream jb.js / core.js logic is NOT otherwise modified.
 (function () {
     var KEY = "modx-1352-reloads";
     var MAX = 2;
@@ -80,12 +115,11 @@
             st.textContent = "heap layout missed -- reloading for a fresh heap (" + rec.n + "/2)...";
             st.className = "warn";
             setTimeout(function () { location.reload(); }, 2000);
-        } catch (e) { /* never break the exploit page */ }
+        } catch (e) {}
     }, 3000);
 })();
 </script>
-
-<footer class="modx-copyright"><span>© 2026 P4JB — Built for the PlayStation 4 community. All Rights Reserved.</span><span>Designed with passion. Powered by the community.</span></footer>
+<script src="../p4jb-ui-core.js?v=2.0"></script>
 <script>
 (function () {
   var endpoint = "https://faramawi.goatcounter.com/count";
