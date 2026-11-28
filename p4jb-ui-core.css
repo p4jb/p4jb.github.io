@@ -376,3 +376,28 @@ body.lite-mode .liquid-glow {
   color: #b8d8f8;
   margin-top: 6px;
 }
+
+/* تسريع البطاقات والأزرار على كرت شاشة PS4 دون تغيير الشكل */
+.fw-card, .card, .glass-card, .pill-btn, .core-header, .status-panel {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  contain: layout style;
+}
+
+/* تخفيف استهلاك الـ Blur مع الحفاظ على المظهر الزجاجي */
+body:not(.lite-mode) .fw-card,
+body:not(.lite-mode) .glass-card,
+body:not(.lite-mode) .core-header,
+body:not(.lite-mode) .status-panel {
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(140%);
+}
+
+/* تسريع استجابة التنقل بيد التحكم (D-Pad Focus) */
+.fw-card:focus, .fw-card:hover,
+.glass-card:focus, .glass-card:hover,
+.pill-btn:focus, .pill-btn:hover {
+  transition: transform 0.12s ease-out, border-color 0.12s ease-out !important;
+}

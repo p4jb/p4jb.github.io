@@ -30,7 +30,7 @@ CACHE MANIFEST
 # v4 - startup, AppCache and telemetry reliability 20261003
 
 CACHE:
-../p4jb-ui-core.css?v=2.0
+../p4jb-ui-core.css?v=2.1
 ../p4jb-ui-core.js?v=2.0
 index.html
 jb.html
