@@ -120,13 +120,12 @@ body.crystal-dashboard {
   box-shadow: 0 20px 50px rgba(0,0,0,0.4);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.eyebrow { color: #6ec6ff; font-size: 11px; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; position: relative; z-index: 1; }
-.core-hero h1 { font-size: clamp(28px, 5vw, 42px); letter-spacing: -1px; margin-bottom: 8px; position: relative; z-index: 1; }
-.core-hero p { color: var(--text-muted); font-size: 14px; line-height: 1.6; position: relative; z-index: 1; }
+.eyebrow, .core-hero h1, .core-hero p, .detect-banner { position: relative; z-index: 1; }
+.eyebrow { color: #6ec6ff; font-size: 11px; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; }
+.core-hero h1 { font-size: clamp(28px, 5vw, 42px); letter-spacing: -1px; margin-bottom: 8px; }
+.core-hero p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
 
 .detect-banner {
-  position: relative;
-  z-index: 1;
   display: inline-block;
   margin-top: 16px;
   padding: 11px 18px;
@@ -141,13 +140,13 @@ body.crystal-dashboard {
 
 /* Firmware Grid */
 .grid-title { margin: 24px 4px 12px; font-size: 12px; font-weight: 800; letter-spacing: 1.8px; color: #8edcff; display: flex; justify-content: space-between; }
-.fw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.fw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
 
 .glass-card {
   position: relative;
   overflow: hidden;
   padding: 18px 20px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--glass-surface);
   border: 1px solid var(--glass-border);
   border-top: 1.5px solid rgba(255,255,255,0.5);
@@ -165,24 +164,20 @@ body.crystal-dashboard {
               box-shadow 0.2s ease;
 }
 
-/* =========================================================
-   UNIFIED LIQUID GLASS SHEEN & CURSOR RIPPLE EFFECT
-   ========================================================= */
-.core-header::before,
-.core-hero::before,
-.glass-card::before {
+/* Liquid Glass Sheen & Glow (Header + Hero + Cards) */
+.core-header::before, .core-hero::before, .glass-card::before {
   content: "";
   position: absolute;
   top: 0;
   left: -130%;
-  width: 75%;
+  width: 80%;
   height: 100%;
   background: linear-gradient(
     115deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.06) 35%,
-    rgba(255, 255, 255, 0.34) 50%,
-    rgba(0, 229, 255, 0.18) 65%,
+    rgba(255, 255, 255, 0.07) 35%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(0, 229, 255, 0.2) 65%,
     transparent 100%
   );
   transform: skewX(-22deg);
@@ -190,63 +185,55 @@ body.crystal-dashboard {
   transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.core-header:hover::before,
-.core-hero:hover::before,
-.glass-card:hover::before,
-.glass-card:focus::before {
+.core-header:hover::before, .core-hero:hover::before,
+.glass-card:hover::before, .glass-card:focus::before {
   left: 145%;
 }
 
 .liquid-glow {
   position: absolute;
-  width: 230px;
-  height: 230px;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 229, 255, 0.3) 0%, rgba(0, 136, 255, 0.1) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.32) 0%, rgba(0, 136, 255, 0.1) 45%, transparent 70%);
   transform: translate(-50%, -50%);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
-.core-header:hover .liquid-glow,
-.core-hero:hover .liquid-glow,
-.glass-card:hover .liquid-glow,
-.glass-card:focus .liquid-glow {
+.core-header:hover .liquid-glow, .core-hero:hover .liquid-glow,
+.glass-card:hover .liquid-glow, .glass-card:focus .liquid-glow {
   opacity: 1;
 }
 
-.core-header:hover,
-.core-hero:hover {
-  border-color: rgba(0, 229, 255, 0.5);
-  border-top-color: #ffffff;
-}
-
-.glass-card:hover,
-.glass-card:focus {
+.core-header:hover, .core-hero:hover,
+.glass-card:hover, .glass-card:focus {
   background: var(--glass-surface-hover);
   border-color: var(--ps-cyan);
   border-top-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.35),
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.32),
               0 16px 36px rgba(0, 10, 30, 0.55),
-              inset 0 1px 12px rgba(255, 255, 255, 0.25);
-  transform: translateY(-3px) scale(1.015);
+              inset 0 1px 12px rgba(255, 255, 255, 0.22);
   outline: none;
 }
 
-body.lite-mode .core-header::before,
-body.lite-mode .core-hero::before,
-body.lite-mode .glass-card::before,
+.glass-card:hover, .glass-card:focus { transform: translateY(-3px) scale(1.015); }
+
+body.lite-mode .core-header::before, body.lite-mode .core-hero::before, body.lite-mode .glass-card::before,
 body.lite-mode .liquid-glow {
   display: none !important;
 }
 
-.card-left { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
-.ps-tag {
-  padding: 6px 9px; border-radius: 10px; font-size: 11px; font-weight: 900;
-  background: rgba(0, 136, 255, 0.22); border: 1px solid rgba(0, 229, 255, 0.35); color: #8edcff;
+.card-left { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+.ps-disc {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 12px; font-weight: 900;
+  background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(0,136,255,0.18));
+  border: 1px solid rgba(255,255,255,0.45); color: #fff;
+  box-shadow: inset 0 1px 4px rgba(255,255,255,0.4);
 }
-.card-info strong { display: block; font-size: 15px; margin-bottom: 3px; }
+.card-info strong { display: block; font-size: 15.5px; margin-bottom: 3px; }
 .card-info small { color: var(--text-muted); font-size: 11.5px; }
 .card-arrow { font-size: 20px; color: var(--ps-cyan); font-weight: bold; position: relative; z-index: 1; }
 
