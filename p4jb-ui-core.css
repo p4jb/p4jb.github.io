@@ -377,8 +377,19 @@ body.lite-mode .liquid-glow {
   margin-top: 6px;
 }
 
-/* تسريع البطاقات والأزرار على كرت شاشة PS4 دون تغيير الشكل */
-.fw-card, .card, .glass-card, .pill-btn, .core-header, .status-panel {
+/* =========================================================
+   P4JB ULTRA-SMOOTH PS4 WEBKIT ENGINE (ZERO VISUAL CHANGE)
+   ========================================================= */
+
+/* 1. تسريع التمرير والصفحة بالكامل عبر كرت الشاشة */
+html, body {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto !important;
+  text-rendering: optimizeSpeed;
+}
+
+/* 2. فصل الطبقات الرسومية لكل العناصر التفاعلية */
+.fw-card, .card, .pill-btn, .core-header, .status-panel, .shell, .panel, button, a {
   -webkit-transform: translate3d(0, 0, 0);
   transform: translate3d(0, 0, 0);
   -webkit-backface-visibility: hidden;
@@ -386,18 +397,26 @@ body.lite-mode .liquid-glow {
   contain: layout style;
 }
 
-/* تخفيف استهلاك الـ Blur مع الحفاظ على المظهر الزجاجي */
+/* 3. توازن مثالي لتأثير الزجاج دون إجهاد الرام */
 body:not(.lite-mode) .fw-card,
-body:not(.lite-mode) .glass-card,
 body:not(.lite-mode) .core-header,
-body:not(.lite-mode) .status-panel {
-  -webkit-backdrop-filter: blur(8px) saturate(140%);
-  backdrop-filter: blur(8px) saturate(140%);
+body:not(.lite-mode) .status-panel,
+body:not(.lite-mode) .panel,
+body:not(.lite-mode) .topbar {
+  -webkit-backdrop-filter: blur(6px) saturate(130%) !important;
+  backdrop-filter: blur(6px) saturate(130%) !important;
 }
 
-/* تسريع استجابة التنقل بيد التحكم (D-Pad Focus) */
-.fw-card:focus, .fw-card:hover,
-.glass-card:focus, .glass-card:hover,
-.pill-btn:focus, .pill-btn:hover {
-  transition: transform 0.12s ease-out, border-color 0.12s ease-out !important;
+/* 4. استجابة فورية (Zero-Lag) لأزرار يد التحكم والماوس */
+.fw-card, .card, .pill-btn, button, a {
+  transition: transform 0.1s cubic-bezier(0.2, 0, 0, 1),
+              border-color 0.1s ease,
+              background-color 0.1s ease !important;
+}
+
+/* 5. منع إعادة رسم الخلفية أثناء التمرير */
+body::before, body::after {
+  will-change: transform;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }

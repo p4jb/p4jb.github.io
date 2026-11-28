@@ -16,7 +16,7 @@ CACHE MANIFEST
 #VERSION 2.9 - goldhen b18.10 reliability-final support-link-20261003
 
 CACHE:
-../p4jb-ui-core.css?v=2.1
+../p4jb-ui-core.css?v=2.2
 ../p4jb-ui-core.js?v=2.0
 goldhen10.bin
 alert5.js

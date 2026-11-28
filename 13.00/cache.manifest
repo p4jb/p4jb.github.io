@@ -18,7 +18,7 @@ CACHE MANIFEST
 
 CACHE:
 
-../p4jb-ui-core.css?v=2.1
+../p4jb-ui-core.css?v=2.2
 ../p4jb-ui-core.js?v=2.0
 index.html
 run_lapse.html
