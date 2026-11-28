@@ -1,143 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <link rel="icon" type="image/png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>P4JB // PS4 9.00-9.60 HOST</title>
+    <title>P4JB v2.0 // PS4 9.00-9.60 HOST</title>
     
     <script>
-        if (window.applicationCache.status == '0') {
+        if (window.applicationCache && window.applicationCache.status == '0') {
             window.location.replace("cache.html");
         }
     </script>
     <script defer src="payloads.js"></script>
     <script defer src="loader.js"></script>
     <script type="module" src="alert.js"></script>
-
-    
-
-
-
-<link rel="stylesheet" href="/p4jb-liquid.css">
+    <link rel="stylesheet" href="../p4jb-ui-core.css?v=2.0">
+    <style>
+        .boot-list { list-style: none; margin: 14px 0; color: #b8d8f8; font-size: 13px; line-height: 1.8; position: relative; z-index: 1; }
+        .boot-list b { color: #00e5ff; }
+        .fw-badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; position: relative; z-index: 1; }
+        .fw-pill { padding: 6px 12px; border-radius: 10px; background: rgba(0, 136, 255, 0.2); border: 1px solid rgba(0, 229, 255, 0.35); font-size: 12px; font-weight: 700; color: #fff; }
+        .status-meta { display: flex; gap: 18px; margin-top: 10px; font-size: 12.5px; color: #b8d8f8; }
+        .status-pass strong { color: #4ade80; }
+        .status-fail strong { color: #f87171; }
+    </style>
 </head>
 
-<body onload="if (window.ps4FirmwareSupported) load_exploit();">
-<div class="app">
-        <header class="bar">
-            <span><b>P4JB</b> // PLAYSTATION 4 HOST</span>
-            <span class="bar-fw">FW 9.00-9.60 READY</span>
-            
-        </header>
+<body class="crystal-dashboard" onload="if (window.ps4FirmwareSupported) load_exploit();">
 
-        <main class="layout">
-            <p class="kicker">$ ./launch --psfree-9xx</p>
-            <h1>PSFree <em>9.00-9.60</em> host</h1>
-            <p class="sub">Online and offline Lapse auto GoldHEN by P4JB.</p>
-            <ul class="boot">
-                <li>[ <b>ok</b> ] psfree 1.7 chain ready</li>
-                <li>[ <b>ok</b> ] goldhen v2.4b18.14 staged</li>
-                <li>[ <b>ok</b> ] offline cache ready</li>
-            </ul>
-            <p class="fw-display">FW - <span id="PS4fw"></span></p>
-
-            <div class="status">
-                <div id="notify" class="notification"><div id="log"></div></div>
-                <pre id="console" aria-hidden="true"></pre>
-                <div class="jailbreak-status" id="msgs2">Ready to Jailbreak</div>
-                <div class="status-meta">
-                    <span class="status-pass">Successful attempts: <span id="passCounter">0</span></span>
-                    <span class="status-fail">Unsuccessful attempts: <span id="failCounter">0</span></span>
-                </div>
+<div class="core-container">
+    <header class="core-header">
+        <a class="brand" href="../index.html">
+            <div class="brand-badge">P4</div>
+            <div class="brand-text">
+                <strong>P4JB <span style="color:#00e5ff;font-size:12px">v2.0</span></strong>
+                <small>FW 9.00–9.60 READY</small>
             </div>
+        </a>
+        <div class="core-actions">
+            <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+            <a class="pill-btn" href="../support.html">♡ Support</a>
+            <a class="pill-btn active" href="../index.html">← All Firmwares</a>
+        </div>
+    </header>
 
-            <section class="controls">
-                <div class="section-title">Payloads</div>
-                <div class="grid">
-                    <button onclick="load_PSFreeFix()" onMouseOver="document.getElementById('msgs2').innerHTML='PSFree Fix - Fixes PS4 PSFree exploit issues'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PSFree Fix</button>
-                    <button onclick="load_ftp()" onMouseOver="document.getElementById('msgs2').innerHTML='FTP Server - Start FTP server for file access'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">FTP Server</button>
-                    <button onclick="load_ps4debug()" onMouseOver="document.getElementById('msgs2').innerHTML='PS4Debug - Enable debugging features'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PS4Debug</button>
-                    <button onclick="load_app2usb()" onMouseOver="document.getElementById('msgs2').innerHTML='App2USB - Transfer applications to USB storage'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">App2USB</button>
-                    <button onclick="load_backup()" onMouseOver="document.getElementById('msgs2').innerHTML='Backup - Backup system data to USB'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Backup</button>
-                    <button onclick="load_restore()" onMouseOver="document.getElementById('msgs2').innerHTML='Restore - Restore system data from USB'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Restore</button>
-                    <button onclick="load_disable_updates()" onMouseOver="document.getElementById('msgs2').innerHTML='Disable Updates - Block system updates'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Disable Updates</button>
-                    <button onclick="load_enable_updates()" onMouseOver="document.getElementById('msgs2').innerHTML='Enable Updates - Allow system updates'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Enable Updates</button>
-                    <button onclick="load_appcache_install()" onMouseOver="document.getElementById('msgs2').innerHTML='AppCache Install - Install application cache'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">AppCache Install</button>
-                    <button onclick="load_history_blocker()" onMouseOver="document.getElementById('msgs2').innerHTML='History Blocker - Block browser history tracking'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">History Blocker</button>
-                    <button onclick="load_pup_decrypt()" onMouseOver="document.getElementById('msgs2').innerHTML='PUP Decrypt - Decrypt PS4 update files'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PUP Decrypt</button>
-                    <button onclick="load_rif_renamer()" onMouseOver="document.getElementById('msgs2').innerHTML='RIF Renamer - Manage license files'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">RIF Renamer</button>
-                    <button onclick="load_webrte()" onMouseOver="document.getElementById('msgs2').innerHTML='WebRTE - Real-time editing features'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">WebRTE</button>
-                </div>
-            </section>
+    <main>
+        <section class="core-hero">
+            <div class="eyebrow">$ ./launch --psfree-9xx</div>
+            <h1>PSFree <span style="color:#00e5ff;">9.00–9.60</span> Host</h1>
+            <p>Online and offline Lapse auto GoldHEN loader powered by P4JB UI Core.</p>
+            <ul class="boot-list">
+                <li>[ <b>OK</b> ] PSFree 1.7 WebKit chain ready</li>
+                <li>[ <b>OK</b> ] GoldHEN v2.4b18.14 staged</li>
+                <li>[ <b>OK</b> ] Offline cache engine active</li>
+            </ul>
+            <div class="fw-badge-row">
+                <span class="fw-pill">Detected FW: <span id="PS4fw">Checking...</span></span>
+            </div>
+        </section>
 
-            <a class="nodeplay" href="https://nodeplay.net/" target="_blank" rel="noopener">
-                <span><span class="np-label">Premium game servers</span><span class="np-name">Node<b>Play</b></span></span>
-                <span class="np-open">OPEN &#8599;</span>
-            </a>
+        <section class="status-panel">
+            <div class="panel-head">
+                <span>JAILBREAK STATUS</span>
+                <span>AUTO-EXPLOIT ENGINE</span>
+            </div>
+            <div id="notify" class="notification"><div id="log"></div></div>
+            <pre id="console" aria-hidden="true"></pre>
+            <div class="notification" id="msgs2" style="font-weight:700; color:#8edcff;">Ready to Jailbreak</div>
+            <div class="status-meta">
+                <span class="status-pass">Successful attempts: <strong id="passCounter">0</strong></span>
+                <span class="status-fail">Unsuccessful attempts: <strong id="failCounter">0</strong></span>
+            </div>
+        </section>
 
-            <footer class="foot">
-                Author: <a href="https://t.me/sudoBlackArch">BlackArch</a> // Telegram: <a href="https://t.me/PlayStation_Pulse">P4JB</a>
-            </footer>
-        </main>
-    </div>
+        <section class="controls">
+            <div class="section-title">
+                <span>PAYLOAD LIBRARY</span>
+                <span>SELECT TOOL</span>
+            </div>
+            <div class="grid">
+                <button onclick="load_PSFreeFix()" onmouseover="document.getElementById('msgs2').innerHTML='PSFree Fix - Fixes PS4 PSFree exploit issues'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PSFree Fix</button>
+                <button onclick="load_ftp()" onmouseover="document.getElementById('msgs2').innerHTML='FTP Server - Start FTP server for file access'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">FTP Server</button>
+                <button onclick="load_ps4debug()" onmouseover="document.getElementById('msgs2').innerHTML='PS4Debug - Enable debugging features'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PS4Debug</button>
+                <button onclick="load_app2usb()" onmouseover="document.getElementById('msgs2').innerHTML='App2USB - Transfer applications to USB storage'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">App2USB</button>
+                <button onclick="load_backup()" onmouseover="document.getElementById('msgs2').innerHTML='Backup - Backup system data to USB'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Backup</button>
+                <button onclick="load_restore()" onmouseover="document.getElementById('msgs2').innerHTML='Restore - Restore system data from USB'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Restore</button>
+                <button onclick="load_disable_updates()" onmouseover="document.getElementById('msgs2').innerHTML='Disable Updates - Block system updates'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Disable Updates</button>
+                <button onclick="load_enable_updates()" onmouseover="document.getElementById('msgs2').innerHTML='Enable Updates - Allow system updates'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Enable Updates</button>
+                <button onclick="load_appcache_install()" onmouseover="document.getElementById('msgs2').innerHTML='AppCache Install - Install application cache'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">AppCache Install</button>
+                <button onclick="load_history_blocker()" onmouseover="document.getElementById('msgs2').innerHTML='History Blocker - Block browser history tracking'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">History Blocker</button>
+                <button onclick="load_pup_decrypt()" onmouseover="document.getElementById('msgs2').innerHTML='PUP Decrypt - Decrypt PS4 update files'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PUP Decrypt</button>
+                <button onclick="load_rif_renamer()" onmouseover="document.getElementById('msgs2').innerHTML='RIF Renamer - Manage license files'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">RIF Renamer</button>
+                <button onclick="load_webrte()" onmouseover="document.getElementById('msgs2').innerHTML='WebRTE - Real-time editing features'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">WebRTE</button>
+            </div>
+        </section>
+    </main>
 
-    <script>
-        // Firmware detection
-        UA = navigator.userAgent.substring(navigator.userAgent.indexOf("6.72 (") + 28, navigator.userAgent.indexOf(") Apple"));
-        // 9.xx
-        if (UA == "layStation 4/9.00") UA = "9.00";
-        if (UA == "layStation 4/9.03") UA = "9.03";
-        if (UA == "layStation 4/9.04") UA = "9.04";
-        if (UA == "layStation 4/9.50") UA = "9.50";
-        if (UA == "layStation 4/9.51") UA = "9.51";
-        if (UA == "layStation 4/9.60") UA = "9.60";
-        if (UA == "layStation 4/99.99") UA = "99.99";
-        var supportedFW = ["9.00", "9.03", "9.04", "9.50", "9.51", "9.60", "99.99"];
-        window.ps4FirmwareSupported = supportedFW.indexOf(UA) !== -1;
-        if (!window.ps4FirmwareSupported) alert("This Is For PS4 FW 9.xx Only!");
-        document.getElementById("PS4fw").innerHTML = "" + UA + "";
-        // Statistics initialization
-        if (localStorage.passcount == null || localStorage.passcount == undefined) localStorage.passcount = 0;
-        if (localStorage.failcount == null || localStorage.failcount == undefined) localStorage.failcount = 0;
-        // Update counters on page load
-        if (document.getElementById("passCounter")) document.getElementById("passCounter").innerHTML = localStorage.passcount;
-        if (document.getElementById("failCounter")) document.getElementById("failCounter").innerHTML = localStorage.failcount;
-    </script>
+    <footer class="core-footer">
+        <span><strong>P4JB v2.0</strong> — Author: <a href="https://t.me/sudoBlackArch" style="color:#8edcff;text-decoration:none;">BlackArch</a> // Telegram: <a href="https://t.me/PlayStation_Pulse" style="color:#8edcff;text-decoration:none;">P4JB</a></span>
+        <span>© 2026 P4JB. All rights reserved.</span>
+    </footer>
+</div>
 
-<!-- PSPulse support link: intentionally lightweight for the PS4 browser. -->
-
-<a class="pspulse-support" href="../../support.html" aria-label="Support me">Support P4JB</a>
 <script>
-(function () {
-  var endpoint = "https://faramawi.goatcounter.com/count";
-  var storageKey = "p4jb_analytics_offline_v1";
-  function readQueue() { try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (e) { return []; } }
-  function writeQueue(queue) { try { if (queue.length) localStorage.setItem(storageKey, JSON.stringify(queue)); else localStorage.removeItem(storageKey); } catch (e) {} }
-  function queueOfflineVisit() {
-    var queue = readQueue();
-    queue.push({ path: location.pathname + location.search, title: document.title || "P4JB", referrer: document.referrer || "" });
-    if (queue.length > 500) queue = queue.slice(-500);
-    writeQueue(queue);
-  }
-  function flushQueue() {
-    if (!navigator.onLine) return;
-    var queue = readQueue();
-    function sendNext() {
-      if (!queue.length) { writeQueue([]); return; }
-      var hit = queue[0], pixel = new Image();
-      pixel.onload = function () { queue.shift(); writeQueue(queue); sendNext(); };
-      pixel.onerror = function () {};
-      pixel.src = endpoint + "?p=" + encodeURIComponent(hit.path) + "&t=" + encodeURIComponent(hit.title) + "&r=" + encodeURIComponent(hit.referrer) + "&rnd=" + Date.now() + "-" + Math.floor(Math.random() * 1000000);
-    }
-    sendNext();
-  }
-  if (!navigator.onLine) queueOfflineVisit();
-  window.addEventListener("online", flushQueue);
-  window.addEventListener("pageshow", function () { if (navigator.onLine) flushQueue(); });
-})();
-</script>
-<script data-goatcounter="https://faramawi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</body>
+    // Firmware detection
+    UA = navigator.userAgent.substring(navigator.userAgent.indexOf("6.72 (") + 28, navigator.userAgent.indexOf(") Apple"));
+    if (UA == "layStation 4/9.00") UA = "9.00";
+    if (UA == "layStation 4/9.03") UA = "9.03";
+    if (UA == "layStation 4/9.04") UA = "9.04";
+    if (UA == "layStation 4/9.50") UA = "9.50";
+    if (UA == "layStation 4/9.51") UA = "9.51";
+    if (UA == "layStation 4/9.60") UA = "9.60";
+    if (UA == "layStation 4/99.99") UA = "99.99";
+    var supportedFW = ["9.00", "9.03", "9.04", "9.50", "9.51", "9.60", "99.99"];
+    window.ps4FirmwareSupported = supportedFW.indexOf(UA) !== -1;
+    if (!window.ps4FirmwareSupported) alert("This Is For PS4 FW 9.xx Only!");
+    document.getElementById("PS4fw").innerHTML = "" + UA + "";
 
+    if (localStorage.passcount == null || localStorage.passcount == undefined) localStorage.passcount = 0;
+    if (localStorage.failcount == null || localStorage.failcount == undefined) localStorage.failcount = 0;
+    if (document.getElementById("passCounter")) document.getElementById("passCounter").innerHTML = localStorage.passcount;
+    if (document.getElementById("failCounter")) document.getElementById("failCounter").innerHTML = localStorage.failcount;
+</script>
+<script src="../p4jb-ui-core.js?v=2.0"></script>
+<script data-goatcounter="https://faramawi.goatcounter.com/count" async src="https://zgo.at"></script>
+</body>
 </html>
