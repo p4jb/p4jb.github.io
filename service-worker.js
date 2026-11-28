@@ -1,92 +1,45 @@
-const CACHE_NAME = "p4jb-host-liquid-glass-v8";
-const APP_SHELL = [
+/* =========================================================
+   P4JB v2.0 — OFFLINE SERVICE WORKER CACHE ENGINE
+   ========================================================= */
+const CACHE_NAME = "p4jb-ui-core-v2.0";
+
+const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
-  "./app.js",
-  "./p4jb-liquid.css",
-
   "./support.html",
-  "./900/version-selector.html",
-  "./900/cache.html",
-  "./900/index.html",
-  "./900/index5.html",
-  "./900/cache5.html",
-  "./900/PSPulse.manifest",
-  "./900/PSPulse5.manifest",
-  "./900/goldhen.bin",
-  "./900/goldhen10.bin"
+  "./changelog.html",
+  "./p4jb-ui-core.css?v=2.0",
+  "./p4jb-ui-core.js?v=2.0"
 ];
 
-self.addEventListener("install", (event) => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    await Promise.all(APP_SHELL.map(async (url) => {
-      try {
-        const response = await fetch(url, { cache: "reload" });
-        if (response.ok) await cache.put(url, response);
-      } catch (error) {
-        // Keep installation resilient if one optional shell asset is unavailable.
-      }
-    }));
-    await self.skipWaiting();
-  })());
+self.addEventListener("install", function (event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      return cache.addAll(ASSETS_TO_CACHE);
+    })
+  );
+  self.skipWaiting();
 });
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil((async () => {
-    const names = await caches.keys();
-    await Promise.all(names
-      .filter(name => name.startsWith("p4jb-host-") && name !== CACHE_NAME)
-      .map(name => caches.delete(name)));
-    await self.clients.claim();
-  })());
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (cacheNames) {
+      return Promise.all(
+        cacheNames.map(function (name) {
+          if (name !== CACHE_NAME) {
+            return caches.delete(name);
+          }
+        })
+      );
+    })
+  );
+  self.clients.claim();
 });
 
-self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "NEXUS_PRECACHE") {
-    event.waitUntil((async () => {
-      const cache = await caches.open(CACHE_NAME);
-      await Promise.all(APP_SHELL.map(async (url) => {
-        try {
-          const response = await fetch(url, { cache: "reload" });
-          if (response.ok) await cache.put(url, response);
-        } catch (error) {}
-      }));
-      event.ports[0]?.postMessage({ ok: true, count: APP_SHELL.length });
-    })());
-  }
-});
-
-self.addEventListener("fetch", (event) => {
-  const request = event.request;
-  const url = new URL(request.url);
-  if (request.method !== "GET" || url.origin !== self.location.origin) return;
-
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-
-    if (request.mode === "navigate") {
-      const cachedPage = await cache.match(request, { ignoreSearch: true });
-      if (cachedPage) return cachedPage;
-
-      try {
-        const response = await fetch(request);
-        if (response.ok) await cache.put(request, response.clone());
-        return response;
-      } catch (error) {
-        return (await cache.match("./index.html")) || Response.error();
-      }
-    }
-
-    const cached = await cache.match(request, { ignoreSearch: true });
-    if (cached) return cached;
-
-    try {
-      const response = await fetch(request);
-      if (response.ok) await cache.put(request, response.clone());
-      return response;
-    } catch (error) {
-      return Response.error();
-    }
-  })());
+self.addEventListener("fetch", function (event) {
+  event.respondWith(
+    caches.match(event.request).then(function (cachedResponse) {
+      return cachedResponse || fetch(event.request);
+    })
+  );
 });
