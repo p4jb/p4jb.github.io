@@ -35,5 +35,7 @@ addEventListener('error', function (event) {
 
 // The host page completes firmware detection before deferred modules execute.
 if (window.ps4FirmwareSupported === true) {
-    import('./psfree.js');
+    import('./psfree.js').catch(function (reason) {
+        alert('Could not start the PSFree module.\n' + formatError(reason));
+    });
 }

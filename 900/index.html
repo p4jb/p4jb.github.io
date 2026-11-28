@@ -102,26 +102,36 @@
 </div>
 
 <script>
-    // Firmware detection
-    UA = navigator.userAgent.substring(navigator.userAgent.indexOf("6.72 (") + 28, navigator.userAgent.indexOf(") Apple"));
-    if (UA == "layStation 4/9.00") UA = "9.00";
-    if (UA == "layStation 4/9.03") UA = "9.03";
-    if (UA == "layStation 4/9.04") UA = "9.04";
-    if (UA == "layStation 4/9.50") UA = "9.50";
-    if (UA == "layStation 4/9.51") UA = "9.51";
-    if (UA == "layStation 4/9.60") UA = "9.60";
-    if (UA == "layStation 4/99.99") UA = "99.99";
-    var supportedFW = ["9.00", "9.03", "9.04", "9.50", "9.51", "9.60", "99.99"];
-    window.ps4FirmwareSupported = supportedFW.indexOf(UA) !== -1;
-    if (!window.ps4FirmwareSupported) alert("This Is For PS4 FW 9.xx Only!");
-    document.getElementById("PS4fw").innerHTML = "" + UA + "";
+    (function () {
+        var ua = navigator.userAgent || "";
+        var match = /PlayStation (?:4|5)[\/ ]([0-9]{1,2}\.[0-9]{2})/i.exec(ua);
+        var UA = match ? match[1] : "Unknown";
+        var supportedFW = ["9.00", "9.03", "9.04", "9.50", "9.51", "9.60"];
+        window.ps4FirmwareSupported = match && match[0].indexOf("PlayStation 4") !== -1 &&
+            supportedFW.indexOf(UA) !== -1;
 
-    if (localStorage.passcount == null || localStorage.passcount == undefined) localStorage.passcount = 0;
-    if (localStorage.failcount == null || localStorage.failcount == undefined) localStorage.failcount = 0;
-    if (document.getElementById("passCounter")) document.getElementById("passCounter").innerHTML = localStorage.passcount;
-    if (document.getElementById("failCounter")) document.getElementById("failCounter").innerHTML = localStorage.failcount;
+        var fwLabel = document.getElementById("PS4fw");
+        if (fwLabel) fwLabel.textContent = UA;
+
+        var pass = 0;
+        var fail = 0;
+        try {
+            pass = parseInt(localStorage.passcount || "0", 10) || 0;
+            fail = parseInt(localStorage.failcount || "0", 10) || 0;
+        } catch (e) {}
+        var passCounter = document.getElementById("passCounter");
+        var failCounter = document.getElementById("failCounter");
+        if (passCounter) passCounter.textContent = String(pass);
+        if (failCounter) failCounter.textContent = String(fail);
+
+        if (!window.ps4FirmwareSupported) {
+            setTimeout(function () {
+                alert("This host supports PS4 firmware 9.00, 9.03, 9.04, 9.50, 9.51, and 9.60 only.");
+            }, 100);
+        }
+    })();
 </script>
 <script src="../p4jb-ui-core.js?v=2.0"></script>
-<script data-goatcounter="https://faramawi.goatcounter.com/count" async src="https://zgo.at"></script>
+<script data-goatcounter="https://faramawi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

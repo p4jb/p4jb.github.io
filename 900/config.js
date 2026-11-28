@@ -81,4 +81,7 @@ function get_target_from_ua(useragent) {
 }
 
 export let target = null;
-set_target(get_target_from_ua(navigator.userAgent));
+var detectedTarget = get_target_from_ua(navigator.userAgent);
+if (detectedTarget !== undefined) {
+  set_target(detectedTarget);
+}
