@@ -5,7 +5,7 @@ CACHE MANIFEST
 # host: ps4 14.00-14.02 / slopkit afterglow / goldhen v2.4b18.14
 
 CACHE:
-../p4jb-ui-core.css?v=2.2
+../p4jb-ui-core.css?v=2.3
 ../p4jb-ui-core.js?v=2.0
 index.html
 jb.html

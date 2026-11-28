@@ -14,7 +14,7 @@ CACHE MANIFEST
 # MODX PS4 5.05 HOST
 
 CACHE:
-../p4jb-ui-core.css?v=2.2
+../p4jb-ui-core.css?v=2.3
 ../p4jb-ui-core.js?v=2.0
 
 # NEXUS cache installer
