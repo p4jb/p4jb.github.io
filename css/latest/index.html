@@ -1,398 +1,131 @@
 <!DOCTYPE html>
 <html lang="en" manifest="cache.manifest">
-
 <head>
-    <link rel="stylesheet" href="/p4jb-liquid.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="/P4JB.png">
-    <title>P4JB // PS4 6.00-11.02 HOST / GoldHEN 2.4B18.14</title>
-    <style>
-        :root {
-            --bg: #151515;
-            --panel: #1c1c1c;
-            --panel-2: #242424;
-            --line: #2e2e2e;
-            --line-bright: #454545;
-            --text: #f5f5f5;
-            --muted: #b5b5b5;
-            --dim: #828282;
-            --accent: #a294ff;
-            --red: #ff9b9b;
-            --amber: #e1bd72;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { background: var(--bg); }
-        html, body { min-height: 100%; }
-        body {
-            background-color: var(--bg);
-            background-image: linear-gradient(rgba(162, 148, 255, .05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(162, 148, 255, .05) 1px, transparent 1px);
-            background-size: 36px 36px;
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-            font: 17px/1.4 Consolas, "Liberation Mono", monospace;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-        a { color: inherit; }
-
-        .app { display: flex; flex: 1 0 auto; flex-direction: column; margin: 0 auto; padding: 14px 26px 12px; width: min(100% - 52px, 1220px); }
-
-        /* Top status bar */
-        .bar {
-            align-items: center;
-            border: 1px solid var(--line-bright);
-            display: flex;
-            font-size: 14px;
-            justify-content: space-between;
-            letter-spacing: .1em;
-            padding: 10px 16px;
-            text-transform: uppercase;
-        }
-        .bar b { color: var(--accent); font-weight: 400; }
-        .bar-fw { color: var(--dim); }
-        .bar-fw::before { color: var(--accent); content: "\25CF "; }
-
-        .layout { display: flex; flex: 1 0 auto; flex-direction: column; padding: 20px 0 0; }
-
-        /* Header */
-        .kicker { color: var(--accent); font-size: 14px; letter-spacing: .14em; margin: 0 0 12px; }
-        h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 400; letter-spacing: -.07em; line-height: 1; margin: 0; }
-        h1 em { color: var(--accent); font-style: normal; }
-        .sub { color: var(--muted); font-size: 17px; margin: 13px 0 0; max-width: 720px; }
-        .boot { color: var(--dim); font-size: 14px; list-style: none; margin: 12px 0 0; }
-        .boot li { margin: 3px 0; }
-        .boot b { color: var(--accent); font-weight: 400; }
-        #UA { color: var(--dim); display: block; font-size: 12px; margin-top: 10px; overflow-wrap: anywhere; }
-        /* Offline cache stage (upstream inline script target) */
-        #cache { color: var(--dim); font-size: 13px; margin: 6px 0 0; min-height: 16px; }
-        #cache.cacheok { color: var(--accent); }
-
-        /* Status / exploit output */
-        .status {
-            background: var(--panel);
-            border: 1px solid var(--line);
-            margin-top: 20px;
-            padding: 14px 16px;
-        }
-        .status-label {
-            border-bottom: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 14px;
-            letter-spacing: .12em;
-            margin-bottom: 11px;
-            padding: 0 4px 10px;
-            text-transform: uppercase;
-        }
-        /* logger target in src/misc.js - keep id, pre-wrap and bounds */
-        #console {
-            background: var(--panel-2);
-            border: 1px solid var(--line-bright);
-            color: var(--text);
-            font: inherit;
-            font-size: 14px;
-            line-height: 1.45;
-            max-height: 132px;
-            min-height: 42px;
-            overflow: auto;
-            padding: 10px 14px;
-            white-space: pre-wrap;
-        }
-
-        /* Controls */
-        .controls { border: 1px solid var(--line); margin-top: 14px; padding: 14px; }
-        .section-title {
-            border-bottom: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 14px;
-            letter-spacing: .12em;
-            margin-bottom: 11px;
-            padding: 0 4px 10px;
-            text-transform: uppercase;
-        }
-        #kernel-options { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 14px; }
-        .chain-label { color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-        .chain-options { display: flex; gap: 8px; }
-        #kernel-options input[type="radio"] { height: 1px; opacity: 0; position: absolute; width: 1px; }
-        .chain-option,
-        #jeilbrek,
-        #reloadBtn,
-        .auto-jb-label {
-            background: var(--panel);
-            border: 1px solid var(--line-bright);
-            color: var(--text);
-            cursor: pointer;
-            font: inherit;
-            min-height: 48px;
-            padding: 10px 14px;
-        }
-        #kernel-options input[type="radio"]:focus + .chain-option,
-        #kernel-options input[type="radio"]:checked + .chain-option,
-        .chain-option:hover,
-        #jeilbrek:hover,
-        #jeilbrek:focus,
-        #reloadBtn:hover,
-        #reloadBtn:focus,
-        .auto-jb-label:hover {
-            background: var(--panel-2);
-            border-color: var(--accent);
-            color: var(--accent);
-            outline: 0;
-        }
-        #kernel-options input[type="radio"]:focus + .chain-option,
-        #jeilbrek:focus,
-        #reloadBtn:focus { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
-        #jeilbrek:disabled { cursor: wait; opacity: .55; }
-        .auto-jb { align-items: center; display: flex; gap: 8px; }
-        .auto-jb-label { align-items: center; display: flex; font-size: 14px; text-transform: none; }
-        .auto-jb-label:focus { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); outline: 0; }
-        #autoJbInput { height: 18px; width: 18px; }
-
-        /* Footer */
-        .foot {
-            border-top: 1px solid var(--line);
-            color: var(--dim);
-            font-size: 13px;
-            margin-top: 16px;
-            padding: 12px 4px 2px;
-            text-align: center;
-        }
-        .foot a { color: var(--muted); }
-        .foot a:hover, .foot a:focus { color: var(--accent); }
-        .foot div { margin: 2px 0; }
-
-        @media (max-width: 760px) {
-            body { overflow: auto; }
-            .app { padding: 8px 10px; width: min(100% - 20px, 560px); }
-            .bar { font-size: 12px; padding: 8px 12px; }
-            .layout { padding-top: 14px; }
-            h1 { font-size: 38px; }
-            .sub { font-size: 16px; }
-            #kernel-options { align-items: flex-start; flex-direction: column; }
-            .chain-options { width: 100%; }
-            .chain-option { flex: 1; }
-        }
-    </style>
-
-    <style id="p4jb-liquid-host-skin">
-        html, body { min-height:100%; }
-        body {
-            margin:0; color:#fff; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-            background:radial-gradient(ellipse at 50% 0%,rgba(0,114,255,.65),transparent 65%),linear-gradient(160deg,#010a1a 0%,#041e4a 52%,#010815 100%) !important;
-        }
-        .app { width:min(1100px,calc(100% - 48px)); min-height:100vh; margin:0 auto; padding:14px 0 12px; display:flex; flex-direction:column; }
-        .bar {
-            width:100%; min-height:64px; margin:0; padding:16px 24px; box-sizing:border-box;
-            border-radius:26px; border:1px solid rgba(255,255,255,.25); border-top:1.5px solid rgba(255,255,255,.65);
-            background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.04) 55%,rgba(0,162,255,.14));
-            box-shadow:0 10px 24px rgba(0,8,28,.35),inset 0 2px 8px rgba(255,255,255,.28);
-            -webkit-backdrop-filter:blur(8px) saturate(150%); backdrop-filter:blur(8px) saturate(150%);
-            color:#fff; font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-        }
-        .bar b { color:#8edfff; font-weight:800; }
-        .bar-fw { color:rgba(225,240,255,.78); }
-        .bar-fw::before { color:#00ffad; }
-        .layout { width:100%; max-width:none; margin:14px 0 0; padding:20px 0 0; display:flex; flex:1 0 auto; flex-direction:column; }
-        .layout .kicker { color:#8edfff; font-size:11px; font-weight:700; letter-spacing:.16em; margin:0 0 12px; }
-        .layout h1 { color:#fff; font:800 clamp(30px,5vw,46px)/1.12 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; letter-spacing:-.04em; margin:0; }
-        .layout h1 em { color:#8edfff; font-style:normal; }
-        .layout .sub { color:rgba(235,246,255,.82); font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; margin:13px 0 0; }
-        .layout .boot { margin:14px 0 0; padding:16px 22px 16px 40px; border-radius:22px; list-style:none; }
-        .layout .boot li { color:rgba(240,248,255,.88); font:13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
-        .layout .boot b { color:#00ffad; }
-        #UA, #cache { color:rgba(225,240,255,.75); font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
-        #cache.cacheok { color:#00ffad; }
-        .status, .controls {
-            margin:14px 0; padding:18px 22px; border-radius:24px;
-            background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 55%,rgba(0,162,255,.12));
-            border:1px solid rgba(255,255,255,.25); border-top:1.5px solid rgba(255,255,255,.62);
-            box-shadow:0 8px 20px rgba(0,8,28,.32),inset 0 2px 6px rgba(255,255,255,.24);
-        }
-        .status-label, .section-title { color:#9bdfff; border-color:rgba(255,255,255,.2); font:700 11px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; letter-spacing:.13em; }
-        #console { width:100%; box-sizing:border-box; border-radius:14px; background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.16); color:#c9f3ff; font:13px/1.5 Consolas,monospace; }
-        #kernel-options { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
-        .chain-label { color:rgba(225,240,255,.8); font:700 11px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
-        .chain-option, #jeilbrek, #reloadBtn, .auto-jb-label {
-            min-height:44px; padding:10px 16px; border-radius:15px; color:#fff; cursor:pointer;
-            background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 55%,rgba(0,175,255,.16));
-            border:1px solid rgba(255,255,255,.32); border-top:1.5px solid rgba(255,255,255,.72);
-            box-shadow:0 6px 14px rgba(0,8,28,.3),inset 0 1px 4px rgba(255,255,255,.35);
-            font:700 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-        }
-        #kernel-options input[type="radio"]:checked + .chain-option { border-color:#80e5ff; background:linear-gradient(145deg,rgba(0,180,255,.42),rgba(0,90,190,.2)); }
-        #jeilbrek { background:linear-gradient(135deg,#087fcb,#0752a5); border-color:rgba(142,223,255,.7); }
-        #jeilbrek:disabled { opacity:.5; cursor:wait; }
-        .auto-jb { display:flex; align-items:center; gap:8px; }
-        .auto-jb-label { display:inline-flex; align-items:center; }
-        #autoJbInput { width:18px; height:18px; }
-        .foot { width:100%; box-sizing:border-box; margin:18px 0; padding:12px 4px; border-top:1px solid rgba(255,255,255,.2); color:rgba(225,240,255,.68); font:11px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; text-align:center; }
-        .foot a { color:#8edfff; }
-        .P4JB-support {
-            position:fixed; right:18px; bottom:18px; z-index:2147483647; display:inline-flex; align-items:center; justify-content:center;
-            padding:11px 16px; border:1px solid rgba(142,223,255,.65); border-radius:15px;
-            background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(0,120,220,.35));
-            color:#fff!important; text-decoration:none!important; font:700 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-            box-shadow:0 8px 20px rgba(0,8,28,.35),inset 0 1px 4px rgba(255,255,255,.3);
-            -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-        }
-        .P4JB-support:hover, .P4JB-support:focus { background:rgba(0,150,230,.5); outline:none; }
-        @media(max-width:760px) {
-            .app { width:calc(100% - 24px); padding-top:8px; }
-            .bar { padding:12px 14px; font-size:11px; }
-            .layout { padding-top:14px; }
-            #kernel-options { align-items:flex-start; flex-direction:column; }
-            .chain-options { width:100%; }
-            .chain-option { flex:1; }
-        }
-    </style>
-
-</head>
-
-<body>
-    <div class="app">
-        <header class="bar">
-            <span><b>P4JB</b> // ps4 hosts</span>
-            <span class="bar-fw">fw 6.00-11.02 ready</span>
-        </header>
-
-        <main class="layout">
-            <p class="kicker">$ ./launch --cssfontface</p>
-            <h1>CSSFontFace <em>6.00-11.02</em> host</h1>
-            <p class="sub">Offline auto GoldHEN loader by P4JB.</p>
-            <ul class="boot">
-                <li>[ <b>ok</b> ] cssfontface chain ready</li>
-                <li>[ <b>ok</b> ] goldhen v2.4B18.14 staged</li>
-                <li>[ <b>ok</b> ] offline cache ready</li>
-            </ul>
-            <p id="UA">Running on:</p>
-            <p id="cache">Checking offline cache...</p>
-
-            <div class="status">
-                <div class="status-label">Exploit output</div>
-                <pre id="console">Ready. Awaiting execution...</pre>
-            </div>
-
-            <section class="controls">
-                <div class="section-title">Exploit control</div>
-                <form id="kernel-options">
-                    <span class="chain-label">Kernel chain</span>
-                    <div class="chain-options">
-                        <input type="radio" name="kernel" id="netctrl-exploit" value="netctrl">
-                        <label class="chain-option" for="netctrl-exploit">Poops</label>
-                        <input type="radio" name="kernel" id="lapse-exploit" value="lapse">
-                        <label class="chain-option" for="lapse-exploit">Lapse</label>
-                    </div>
-                    <button id="jeilbrek" type="button">Jailbreak</button>
-                    <button id="reloadBtn" type="button">Reload</button>
-                    <div class="auto-jb">
-                        <label class="auto-jb-label" for="autoJbInput" id="autoJbLabel">Auto Jailbreak</label>
-                        <input id="autoJbInput" type="checkbox">
-                    </div>
-                </form>
-            </section>
-        </main>
-    </div>
-
-    <script src="src/main.js"></script>
-    <script src="includes/script.js"></script>
-
-    <script>
-    (function () {
-        var cache = window.applicationCache;
-        var status = document.getElementById('cache');
-
-        function show(message, ready) {
-            if (!status) return;
-            status.textContent = message;
-            status.className = ready ? 'cacheok' : '';
-        }
-
-        if (!cache || !document.documentElement.hasAttribute('manifest')) {
-            show('Application cache unavailable');
-            return;
-        }
-
-        cache.addEventListener('checking', function () {
-            show('Checking offline cache...');
-        }, false);
-        cache.addEventListener('downloading', function () {
-            show('Installing offline cache...');
-        }, false);
-        cache.addEventListener('progress', function (event) {
-            if (event && event.total > 0) {
-                show('Caching ' + Math.round(event.loaded / event.total * 100) + '%');
-            }
-        }, false);
-        cache.addEventListener('cached', function () {
-            show('Cached for offline use', true);
-        }, false);
-        cache.addEventListener('noupdate', function () {
-            show('Cached — offline ready', true);
-        }, false);
-        cache.addEventListener('updateready', function () {
-            show('Cache update ready', true);
-        }, false);
-        cache.addEventListener('error', function () {
-            if (cache.status === cache.IDLE ||
-                cache.status === cache.UPDATEREADY) {
-                show('Cached — offline ready', true);
-            } else {
-                show('Cache failed — check the connection and retry manually');
-            }
-        }, false);
-        cache.addEventListener('obsolete', function () {
-            show('Cache obsolete — clear browser data and reload');
-        }, false);
-
-        if (!navigator.onLine) {
-            show('Offline — using cached resources', true);
-        } else if (cache.status === cache.UPDATEREADY) {
-            show('Cache updated — reloading...', true);
-        } else if (cache.status === cache.IDLE) {
-            show('Cached — offline ready', true);
-        }
-    }());
-    </script>
-
-
-<!-- P4JB native support link -->
-<style id="P4JB-support-style">
-.P4JB-support{
-  position:fixed;right:18px;bottom:18px;z-index:2147483647;
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:11px 16px;border:1px solid rgba(142,223,255,.65);
-  border-radius:15px;
-  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(0,120,220,.35));
-  color:#fff!important;text-decoration:none!important;
-  font:700 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  box-shadow:0 8px 20px rgba(0,8,28,.35),inset 0 1px 4px rgba(255,255,255,.3);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)
-}
-.P4JB-support:hover,.P4JB-support:focus{background:rgba(0,150,230,.5);color:#fff!important;outline:none}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a18">
+<title>P4JB v2.0 // PS4 6.00-11.02 CSSFontFace</title>
+<link rel="stylesheet" href="../../p4jb-ui-core.css?v=2.0">
+<style>
+  .boot-list { list-style: none; margin: 14px 0 0; color: #b8d8f8; font-size: 13px; line-height: 1.8; }
+  .boot-list b { color: #00e5ff; }
+  #UA, #cache { color: #b8d8f8; font-size: 12.5px; margin-top: 10px; overflow-wrap: anywhere; }
+  #cache.cacheok { color: #4ade80; }
 </style>
-<a class="P4JB-support" href="/support.html" aria-label="P4JB Support">? Support</a>
-</body>
+</head>
+<body class="crystal-dashboard">
+
+<div class="core-container">
+  <header class="core-header">
+    <a class="brand" href="../../index.html">
+      <div class="brand-badge">P4</div>
+      <div class="brand-text">
+        <strong>P4JB <span style="color:#00e5ff;font-size:12px">v2.0</span></strong>
+        <small>CSSFontFace · FW 6.00–11.02</small>
+      </div>
+    </a>
+    <div class="core-actions">
+      <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+      <a class="pill-btn" href="../../support.html">♡ Support</a>
+      <a class="pill-btn active" href="../../index.html">← All Firmwares</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="core-hero">
+      <div class="eyebrow">$ ./launch --cssfontface</div>
+      <h1>CSSFontFace <span style="color:#00e5ff;">6.00–11.02</span></h1>
+      <p>Offline auto GoldHEN loader by P4JB.</p>
+      <ul class="boot-list">
+        <li>[ <b>OK</b> ] CSSFontFace chain ready</li>
+        <li>[ <b>OK</b> ] GoldHEN v2.4B18.14 staged</li>
+        <li>[ <b>OK</b> ] Offline cache ready</li>
+      </ul>
+      <p id="UA">Running on:</p>
+      <p id="cache">Checking offline cache...</p>
+    </section>
+
+    <section class="status-panel">
+      <div class="panel-head">
+        <span>EXPLOIT OUTPUT</span>
+        <span>CSSFontFace</span>
+      </div>
+      <pre id="console">Ready. Awaiting execution...</pre>
+    </section>
+
+    <section class="controls">
+      <div class="section-title">Exploit Control</div>
+      <form id="kernel-options">
+        <span class="chain-label">Kernel chain</span>
+        <div class="chain-options">
+          <input type="radio" name="kernel" id="netctrl-exploit" value="netctrl">
+          <label class="chain-option" for="netctrl-exploit">Poops</label>
+          <input type="radio" name="kernel" id="lapse-exploit" value="lapse">
+          <label class="chain-option" for="lapse-exploit">Lapse</label>
+        </div>
+        <button id="jeilbrek" type="button">Jailbreak</button>
+        <button id="reloadBtn" type="button">Reload</button>
+        <div class="auto-jb">
+          <label class="auto-jb-label" for="autoJbInput" id="autoJbLabel">Auto Jailbreak</label>
+          <input id="autoJbInput" type="checkbox">
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="core-footer">
+    <span><strong>P4JB v2.0</strong> — Built for the PlayStation 4 community</span>
+    <span>© 2026 P4JB. All rights reserved.</span>
+  </footer>
+</div>
+
+<script src="src/main.js"></script>
+<script src="includes/script.js"></script>
+<script>
+(function () {
+  var cache = window.applicationCache;
+  var status = document.getElementById("cache");
+  function show(message, ready) {
+    if (!status) return;
+    status.textContent = message;
+    status.className = ready ? "cacheok" : "";
+  }
+  if (!cache || !document.documentElement.hasAttribute("manifest")) {
+    show("Application cache unavailable");
+    return;
+  }
+  cache.addEventListener("checking", function () { show("Checking offline cache..."); }, false);
+  cache.addEventListener("downloading", function () { show("Installing offline cache..."); }, false);
+  cache.addEventListener("progress", function (event) {
+    if (event && event.total > 0) show("Caching " + Math.round(event.loaded / event.total * 100) + "%");
+  }, false);
+  cache.addEventListener("cached", function () { show("Cached for offline use", true); }, false);
+  cache.addEventListener("noupdate", function () { show("Cached — offline ready", true); }, false);
+  cache.addEventListener("updateready", function () { show("Cache update ready", true); }, false);
+  cache.addEventListener("error", function () {
+    if (cache.status === cache.IDLE || cache.status === cache.UPDATEREADY) show("Cached — offline ready", true);
+    else show("Cache failed — check the connection and retry manually");
+  }, false);
+  cache.addEventListener("obsolete", function () { show("Cache obsolete — clear browser data and reload"); }, false);
+  if (!navigator.onLine) show("Offline — using cached resources", true);
+  else if (cache.status === cache.UPDATEREADY) show("Cache updated — reloading...", true);
+  else if (cache.status === cache.IDLE) show("Cached — offline ready", true);
+}());
+</script>
+<script src="../../p4jb-ui-core.js?v=2.0"></script>
 <script>
 window.addEventListener("load", function () {
-    var autoBox = document.getElementById("autoJbInput");
-    var jbBtn = document.getElementById("jeilbrek");
-    
-    // تفعيل خيار Auto Jailbreak تلقائياً وحفظه في المتصفح
-    if (autoBox && !autoBox.checked) {
-        autoBox.checked = true;
-        autoBox.dispatchEvent(new Event("change"));
-    }
-
-    // لو الكاش جاهز أوفلاين، اضغط على زر Jailbreak تلقائياً بعد ثانيتين
-    var cacheStatus = window.applicationCache ? window.applicationCache.status : 0;
-    if ((cacheStatus === 1 || !navigator.onLine) && jbBtn && !jbBtn.disabled) {
-        setTimeout(function () {
-            jbBtn.click();
-        }, 2000);
-    }
+  var autoBox = document.getElementById("autoJbInput");
+  var jbBtn = document.getElementById("jeilbrek");
+  if (autoBox && !autoBox.checked) {
+    autoBox.checked = true;
+    autoBox.dispatchEvent(new Event("change"));
+  }
+  var cacheStatus = window.applicationCache ? window.applicationCache.status : 0;
+  if ((cacheStatus === 1 || !navigator.onLine) && jbBtn && !jbBtn.disabled) {
+    setTimeout(function () { jbBtn.click(); }, 2000);
+  }
 });
 </script>
+</body>
 </html>
