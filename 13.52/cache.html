@@ -1,41 +1,66 @@
 <!DOCTYPE html>
 <html lang="en" manifest="cache.manifest">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>P4JB // PS4 13.02–13.52 HOST / CACHE</title>
-    
-    
-
-<link rel="stylesheet" href="/p4jb-liquid.css?v=ios26-r1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a18">
+<title>P4JB v2.0 // PS4 13.02–13.52 HOST / CACHE</title>
+<link rel="stylesheet" href="../p4jb-ui-core.css?v=2.0">
+<style>
+  .boot-list { list-style: none; margin: 14px 0 0; color: #b8d8f8; font-size: 13px; line-height: 1.8; position: relative; z-index: 1; }
+  .boot-list b { color: #00e5ff; }
+</style>
 </head>
+<body class="crystal-dashboard">
 
-<body>
-<div class="shell">
-<header class="topbar">
-  <div class="brand"><div class="mark"><img src="/assets/P4JB-mark.svg" alt="" width="38" height="38" style="display:block;object-fit:contain"></div><div>P4JB<small>PLAYSTATION 4 HOST</small></div></div>
-  <div class="fw">FIRMWARE&nbsp; 13.52</div>
-  
-</header>
-<main>
-  <div class="eyebrow" data-i18n="command">$ ./cache --install</div>
-  <h1 data-i18n="heading">Loading <span>offline cache</span></h1>
-  <ul class="boot"><li>[ <b>ok</b> ] <span data-i18n="bootReady">slopkit chain ready</span></li><li>[ <b>ok</b> ] <span data-i18n="bootDownload">downloading host files</span></li></ul>
-  <section class="panel" aria-live="polite">
-    <div class="state" hidden><i class="dot" id="statusDot"></i><span id="stateLabel" data-i18n="initializing">INITIALIZING</span></div>
-    <div class="progress-meta"><span></span><span id="progressText">0%</span></div>
-    <div class="track"><div id="myBar"></div></div>
-    <div id="progress" data-i18n="loadingWait">Loading.. Please Wait !!!</div>
-    <div id="cacheStatus" data-i18n="initializingCache">Initializing cache system...</div>
-  </section>
-</main>
-<footer class="modx-copyright"><span>© 2026 P4JB — Built for the PlayStation 4 community. All Rights Reserved.</span><span>Designed with passion. Powered by the community.</span></footer>
+<div class="core-container">
+  <header class="core-header">
+    <a class="brand" href="../index.html">
+      <div class="brand-badge">P4</div>
+      <div class="brand-text">
+        <strong>P4JB <span style="color:#00e5ff;font-size:12px">v2.0</span></strong>
+        <small>FIRMWARE 13.52 CACHE</small>
+      </div>
+    </a>
+    <div class="core-actions">
+      <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+      <a class="pill-btn active" href="../index.html">← All Firmwares</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="core-hero">
+      <div class="eyebrow">$ ./cache --install</div>
+      <h1>Loading <span style="color:#00e5ff;">offline cache</span></h1>
+      <ul class="boot-list">
+        <li>[ <b>OK</b> ] SlopKit chain ready</li>
+        <li>[ <b>OK</b> ] Downloading host files</li>
+      </ul>
+    </section>
+
+    <section class="status-panel" aria-live="polite">
+      <div class="panel-head">
+        <span>CACHE DEPLOYMENT</span>
+        <span>FW 13.02–13.52</span>
+      </div>
+      <div class="progress-meta"><span>DOWNLOAD PROGRESS</span><span id="progressText">0%</span></div>
+      <div class="track"><div id="myBar"></div></div>
+      <div id="progress">Loading.. Please Wait !!!</div>
+      <div id="cacheStatus">Initializing cache system...</div>
+    </section>
+  </main>
+
+  <footer class="core-footer">
+    <span><strong>P4JB v2.0</strong> — Built for the PlayStation 4 community</span>
+    <span>© 2026 P4JB. All rights reserved.</span>
+  </footer>
 </div>
+
 <script>
 (function () {
     var cache = window.applicationCache;
     var progress = document.getElementById("progress");
+    var cacheStatus = document.getElementById("cacheStatus");
     var bar = document.getElementById("myBar");
     var progressText = document.getElementById("progressText");
     var redirected = false;
@@ -44,8 +69,9 @@
         try { localStorage.setItem("is1352Cached", value ? "true" : "false"); }
         catch (error) {}
     }
-    function show(message) {
+    function show(message, detail) {
         if (progress) progress.textContent = message;
+        if (cacheStatus && detail) cacheStatus.textContent = detail;
     }
     function returnToHost(delay) {
         if (redirected) return;
@@ -54,13 +80,13 @@
     }
 
     if (!cache || !document.documentElement.hasAttribute("manifest")) {
-        show("Application cache is unavailable. Returning to host...");
+        show("Application cache is unavailable.", "Returning to host...");
         returnToHost(1500);
         return;
     }
 
     cache.addEventListener("downloading", function () {
-        show("Page caching started...");
+        show("Page caching started...", "Downloading host files. Do not close the browser.");
         storageSet(false);
     }, false);
     cache.addEventListener("progress", function (event) {
@@ -68,30 +94,38 @@
         var percent = Math.round(100 * event.loaded / event.total);
         if (bar) bar.style.width = percent + "%";
         if (progressText) progressText.textContent = percent + "%";
+        if (cacheStatus) cacheStatus.textContent = "Downloading host files (" + percent + "%)...";
     }, false);
     cache.addEventListener("cached", function () {
-        show("Page cached successfully.");
+        if (bar) bar.style.width = "100%";
+        if (progressText) progressText.textContent = "100%";
+        show("Page cached successfully.", "Opening cached host...");
         storageSet(true);
         returnToHost(750);
     }, false);
     cache.addEventListener("updateready", function () {
         try { cache.swapCache(); } catch (error) {}
-        show("Cache updated successfully.");
+        if (bar) bar.style.width = "100%";
+        if (progressText) progressText.textContent = "100%";
+        show("Cache updated successfully.", "Opening updated host...");
         storageSet(true);
         returnToHost(750);
     }, false);
     cache.addEventListener("noupdate", function () {
+        if (bar) bar.style.width = "100%";
+        if (progressText) progressText.textContent = "100%";
+        show("Offline cache ready.", "Opening host...");
         storageSet(true);
         returnToHost(250);
     }, false);
     cache.addEventListener("error", function () {
         storageSet(false);
-        show("Cache failed. Returning to online host...");
+        show("Cache failed.", "Returning to online host...");
         returnToHost(1500);
     }, false);
     cache.addEventListener("obsolete", function () {
         storageSet(false);
-        show("Cache is obsolete. Clear browser data and reopen the host.");
+        show("Cache is obsolete.", "Clear browser data and reopen the host.");
     }, false);
 
     if (cache.status === cache.UPDATEREADY) {
@@ -102,10 +136,8 @@
         try { cache.update(); } catch (error) { returnToHost(750); }
     }
 }());
-    </script>
-
-
-
+</script>
+<script src="../p4jb-ui-core.js?v=2.0"></script>
 <script>
 (function () {
   var endpoint = "https://faramawi.goatcounter.com/count";
@@ -137,5 +169,4 @@
 </script>
 <script data-goatcounter="https://faramawi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
-
 </html>
