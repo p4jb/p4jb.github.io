@@ -15,8 +15,8 @@ CACHE MANIFEST
 # Updated 2026-11-21
 
 CACHE:
-../p4jb-ui-core.css?v=2.3
-../p4jb-ui-core.js?v=2.0
+../p4jb-ui-core.css?v=2.4
+../p4jb-ui-core.js?v=2.1
 cache.html
 index.html
 manifest.json

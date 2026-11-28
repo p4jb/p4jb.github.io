@@ -116,11 +116,6 @@
         glow.style.top = (e.clientY - rect.top) + "px";
       });
 
-      el.addEventListener("focus", function () {
-        if (document.body.classList.contains("lite-mode")) return;
-        glow.style.left = "50%";
-        glow.style.top = "50%";
-      });
     })(targets[i]);
   }
 })();

@@ -16,8 +16,8 @@ CACHE MANIFEST
 #VERSION 3.3 - P4JB 9.00 full host visual refresh 20261122
 
 CACHE:
-../p4jb-ui-core.css?v=2.3
-../p4jb-ui-core.js?v=2.0
+../p4jb-ui-core.css?v=2.4
+../p4jb-ui-core.js?v=2.1
 alert.js
 cache.html
 config.js

@@ -196,7 +196,7 @@ body.crystal-dashboard {
 }
 
 .core-header:hover::before, .core-hero:hover::before,
-.glass-card:hover::before, .glass-card:focus::before {
+.glass-card:hover::before {
   left: 145%;
 }
 
@@ -213,12 +213,12 @@ body.crystal-dashboard {
 }
 
 .core-header:hover .liquid-glow, .core-hero:hover .liquid-glow,
-.glass-card:hover .liquid-glow, .glass-card:focus .liquid-glow {
+.glass-card:hover .liquid-glow {
   opacity: 1;
 }
 
 .core-header:hover, .core-hero:hover,
-.glass-card:hover, .glass-card:focus {
+.glass-card:hover {
   background: var(--glass-surface-hover);
   border-color: var(--ps-cyan);
   border-top-color: #ffffff;
@@ -228,7 +228,8 @@ body.crystal-dashboard {
   outline: none;
 }
 
-.glass-card:hover, .glass-card:focus { transform: translateY(-3px) scale(1.015); }
+.glass-card:hover { transform: translateY(-3px) scale(1.015); }
+.glass-card:focus { transform: none; outline: none; }
 
 body.lite-mode .core-header::before, body.lite-mode .core-hero::before, body.lite-mode .glass-card::before,
 body.lite-mode .liquid-glow {

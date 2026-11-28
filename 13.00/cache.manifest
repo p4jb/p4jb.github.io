@@ -18,8 +18,8 @@ CACHE MANIFEST
 
 CACHE:
 
-../p4jb-ui-core.css?v=2.3
-../p4jb-ui-core.js?v=2.0
+../p4jb-ui-core.css?v=2.4
+../p4jb-ui-core.js?v=2.1
 index.html
 run_lapse.html
 run_poops.html
