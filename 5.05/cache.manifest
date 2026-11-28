@@ -1,4 +1,5 @@
 CACHE MANIFEST
+# P4JB Official Release v2.0 - Unified UI Core
 # P4JB Analytics offline queue 20261124
 # P4JB text-only header; M crown mark removed 20261123
 # P4JB cache manifest header fix 20261123-r36
@@ -11,14 +12,13 @@ CACHE MANIFEST
 # MODX 5.05 offline cache - v4
 # MODX PS4 5.05 HOST
 
-
-
-
 CACHE:
+../p4jb-ui-core.css?v=2.0
+../p4jb-ui-core.js?v=2.0
 
-/p4jb-liquid.css
 # NEXUS cache installer
 cache.html
+
 # Core files
 index.html
 exploit.js
@@ -39,7 +39,6 @@ ps4debug.bin
 pup-decrypt.bin
 restore.bin
 rif-renamer.bin
-
 
 NETWORK:
 *
