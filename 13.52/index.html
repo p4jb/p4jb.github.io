@@ -3,40 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>P4JB // PS4 13.02–13.52 HOST / GOLDHEN</title>
-
-
-
-<link rel="stylesheet" href="/p4jb-liquid.css?v=ios26-r1">
+<meta name="theme-color" content="#050a18">
+<title>P4JB v2.0 // PS4 13.02–13.52 HOST / GOLDHEN</title>
+<link rel="stylesheet" href="../p4jb-ui-core.css?v=2.0">
+<style>
+  .boot-list { list-style: none; margin: 14px 0 0; color: #b8d8f8; font-size: 13px; line-height: 1.8; position: relative; z-index: 1; }
+  .boot-list b { color: #00e5ff; }
+  #state { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+  #state.warn { color: #facc15; }
+  #state.bad { color: #f87171; }
+  #det { font-size: 13px; color: #b8d8f8; margin-bottom: 6px; }
+  #det b { color: #00e5ff; }
+  #cache { font-size: 12.5px; color: #8edcff; }
+  #cache.cacheok { color: #4ade80; font-weight: 700; }
+</style>
 </head>
-<body>
-<div class="app">
-        <header class="bar">
-            <span><b>P4JB</b> // ps4 hosts</span>
-            <span class="bar-fw">fw 13.02-13.52 ready</span>
-        </header>
+<body class="crystal-dashboard">
 
-        <main class="layout">
-            <p class="kicker">$ ./launch --slopkit relapse</p>
-            <h1>SlopKit <em>13.02-13.52</em> host</h1>
-            <p class="sub">Independent P4JB PS4 host.</p>
-            <ul class="boot">
-                <li>[ <b>ok</b> ] slopkit chain ready</li>
-                <li>[ <b>ok</b> ] goldhen v2.4b18.14 staged</li>
-                <li>[ <b>ok</b> ] offline cache ready</li>
-            </ul>
-
-            <section class="status" id="wrap">
-                <div id="state">detecting firmware...</div>
-                <div id="det"></div>
-                <div id="cache"></div>
-            </section>
-
-
-
-            <footer class="modx-copyright"><span>© 2026 P4JB — Built for the PlayStation 4 community. All Rights Reserved.</span><span>Designed with passion. Powered by the community.</span></footer>
-        </main>
+<div class="core-container">
+  <header class="core-header">
+    <a class="brand" href="../index.html">
+      <div class="brand-badge">P4</div>
+      <div class="brand-text">
+        <strong>P4JB <span style="color:#00e5ff;font-size:12px">v2.0</span></strong>
+        <small>FW 13.02–13.52 READY</small>
+      </div>
+    </a>
+    <div class="core-actions">
+      <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+      <a class="pill-btn" href="../support.html">♡ Support</a>
+      <a class="pill-btn active" href="../index.html">← All Firmwares</a>
     </div>
+  </header>
+
+  <main>
+    <section class="core-hero">
+      <div class="eyebrow">$ ./launch --slopkit relapse</div>
+      <h1>SlopKit <span style="color:#00e5ff;">13.02–13.52</span> Host</h1>
+      <p>Independent P4JB PS4 offline host powered by P4JB UI Core.</p>
+      <ul class="boot-list">
+        <li>[ <b>OK</b> ] SlopKit chain ready</li>
+        <li>[ <b>OK</b> ] GoldHEN v2.4b18.14 staged</li>
+        <li>[ <b>OK</b> ] Offline cache ready</li>
+      </ul>
+    </section>
+
+    <section class="status-panel" id="wrap">
+      <div class="panel-head">
+        <span>SYSTEM & CACHE STATUS</span>
+        <span>SLOPKIT ENGINE</span>
+      </div>
+      <div class="notification">
+        <div id="state">detecting firmware...</div>
+        <div id="det"></div>
+        <div id="cache"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="core-footer">
+    <span><strong>P4JB v2.0</strong> — Built for the PlayStation 4 community</span>
+    <span>© 2026 P4JB. All rights reserved.</span>
+  </footer>
+</div>
 
 <script>
 (function () {
@@ -58,7 +87,7 @@
     function queryValue(name) {
         var match = new RegExp("[?&]" + name + "=([^&]*)").exec(location.search);
         if (!match) return null;
-        try { return decodeURIComponent(match[1]); } catch (error) { return null; }
+        try { return decodeURIComponent(match); } catch (error) { return null; }
     }
     function sessionGet(name) {
         try { return sessionStorage.getItem(name); } catch (error) { return null; }
@@ -78,11 +107,11 @@
     var fwnum = null;
     var match = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
     if (match) {
-        var minor = parseInt(match[2], 16);
+        var minor = parseInt(match, 16);
         var minorString = minor.toString(16);
         if (minorString.length < 2) minorString = "0" + minorString;
-        key = match[1] + "." + minorString;
-        fwnum = parseInt(match[1], 10) * 100 + parseInt(minorString, 10);
+        key = match + "." + minorString;
+        fwnum = parseInt(match, 10) * 100 + parseInt(minorString, 10);
     }
 
     var forced = queryValue("force") === "1";
@@ -241,38 +270,9 @@
     }
 }());
 </script>
-
-
-
+<script src="../p4jb-ui-core.js?v=2.0"></script>
 <script>
 (function () {
   var endpoint = "https://faramawi.goatcounter.com/count";
   var storageKey = "p4jb_analytics_offline_v1";
   function readQueue() { try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (e) { return []; } }
-  function writeQueue(queue) { try { if (queue.length) localStorage.setItem(storageKey, JSON.stringify(queue)); else localStorage.removeItem(storageKey); } catch (e) {} }
-  function queueOfflineVisit() {
-    var queue = readQueue();
-    queue.push({ path: location.pathname + location.search, title: document.title || "P4JB", referrer: document.referrer || "" });
-    if (queue.length > 500) queue = queue.slice(-500);
-    writeQueue(queue);
-  }
-  function flushQueue() {
-    if (!navigator.onLine) return;
-    var queue = readQueue();
-    function sendNext() {
-      if (!queue.length) { writeQueue([]); return; }
-      var hit = queue[0], pixel = new Image();
-      pixel.onload = function () { queue.shift(); writeQueue(queue); sendNext(); };
-      pixel.onerror = function () {};
-      pixel.src = endpoint + "?p=" + encodeURIComponent(hit.path) + "&t=" + encodeURIComponent(hit.title) + "&r=" + encodeURIComponent(hit.referrer) + "&rnd=" + Date.now() + "-" + Math.floor(Math.random() * 1000000);
-    }
-    sendNext();
-  }
-  if (!navigator.onLine) queueOfflineVisit();
-  window.addEventListener("online", flushQueue);
-  window.addEventListener("pageshow", function () { if (navigator.onLine) flushQueue(); });
-})();
-</script>
-<script data-goatcounter="https://faramawi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</body>
-</html>
