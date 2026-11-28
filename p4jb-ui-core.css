@@ -38,6 +38,8 @@ body.crystal-dashboard {
 
 /* Header */
 .core-header {
+  position: relative;
+  overflow: hidden;
   padding: 14px 20px;
   border-radius: 22px;
   background: var(--glass-surface);
@@ -51,9 +53,10 @@ body.crystal-dashboard {
   justify-content: space-between;
   gap: 12px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; position: relative; z-index: 1; }
 .brand-badge {
   width: 42px; height: 42px; border-radius: 14px;
   display: grid; place-items: center; font-weight: 900; font-size: 16px;
@@ -63,7 +66,7 @@ body.crystal-dashboard {
 .brand-text strong { font-size: 19px; letter-spacing: 1px; display: block; }
 .brand-text small { font-size: 9px; color: #8edcff; letter-spacing: 1.8px; display: block; }
 
-.core-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.core-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: relative; z-index: 1; }
 .pill-btn {
   padding: 8px 13px;
   border-radius: 12px;
@@ -104,6 +107,8 @@ body.crystal-dashboard {
 
 /* Hero */
 .core-hero {
+  position: relative;
+  overflow: hidden;
   margin-top: 18px;
   padding: 32px 26px;
   border-radius: 28px;
@@ -113,12 +118,15 @@ body.crystal-dashboard {
   backdrop-filter: blur(var(--blur-amount));
   -webkit-backdrop-filter: blur(var(--blur-amount));
   box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.eyebrow { color: #6ec6ff; font-size: 11px; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; }
-.core-hero h1 { font-size: clamp(28px, 5vw, 42px); letter-spacing: -1px; margin-bottom: 8px; }
-.core-hero p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+.eyebrow { color: #6ec6ff; font-size: 11px; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; position: relative; z-index: 1; }
+.core-hero h1 { font-size: clamp(28px, 5vw, 42px); letter-spacing: -1px; margin-bottom: 8px; position: relative; z-index: 1; }
+.core-hero p { color: var(--text-muted); font-size: 14px; line-height: 1.6; position: relative; z-index: 1; }
 
 .detect-banner {
+  position: relative;
+  z-index: 1;
   display: inline-block;
   margin-top: 16px;
   padding: 11px 18px;
@@ -131,7 +139,7 @@ body.crystal-dashboard {
   font-weight: 700;
 }
 
-/* Firmware Grid & Liquid Glass Effect */
+/* Firmware Grid */
 .grid-title { margin: 24px 4px 12px; font-size: 12px; font-weight: 800; letter-spacing: 1.8px; color: #8edcff; display: flex; justify-content: space-between; }
 .fw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
 
@@ -157,46 +165,61 @@ body.crystal-dashboard {
               box-shadow 0.2s ease;
 }
 
+/* =========================================================
+   UNIFIED LIQUID GLASS SHEEN & CURSOR RIPPLE EFFECT
+   ========================================================= */
+.core-header::before,
+.core-hero::before,
 .glass-card::before {
   content: "";
   position: absolute;
   top: 0;
   left: -130%;
-  width: 85%;
+  width: 75%;
   height: 100%;
   background: linear-gradient(
     115deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.08) 35%,
-    rgba(255, 255, 255, 0.42) 50%,
-    rgba(0, 229, 255, 0.22) 65%,
+    rgba(255, 255, 255, 0.06) 35%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(0, 229, 255, 0.18) 65%,
     transparent 100%
   );
   transform: skewX(-22deg);
   pointer-events: none;
-  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.core-header:hover::before,
+.core-hero:hover::before,
 .glass-card:hover::before,
 .glass-card:focus::before {
   left: 145%;
 }
 
-.glass-card .liquid-glow {
+.liquid-glow {
   position: absolute;
-  width: 210px;
-  height: 210px;
+  width: 230px;
+  height: 230px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 229, 255, 0.34) 0%, rgba(0, 136, 255, 0.12) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.3) 0%, rgba(0, 136, 255, 0.1) 45%, transparent 70%);
   transform: translate(-50%, -50%);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
+.core-header:hover .liquid-glow,
+.core-hero:hover .liquid-glow,
 .glass-card:hover .liquid-glow,
 .glass-card:focus .liquid-glow {
   opacity: 1;
+}
+
+.core-header:hover,
+.core-hero:hover {
+  border-color: rgba(0, 229, 255, 0.5);
+  border-top-color: #ffffff;
 }
 
 .glass-card:hover,
@@ -211,8 +234,10 @@ body.crystal-dashboard {
   outline: none;
 }
 
+body.lite-mode .core-header::before,
+body.lite-mode .core-hero::before,
 body.lite-mode .glass-card::before,
-body.lite-mode .glass-card .liquid-glow {
+body.lite-mode .liquid-glow {
   display: none !important;
 }
 
