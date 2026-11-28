@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" manifest="cache.manifest">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -169,6 +169,13 @@
 </div>
 
 <script src="./p4jb-ui-core.js?v=2.0"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./service-worker.js?v=2.0");
+    });
+  }
+</script>
 <script data-goatcounter="https://goatcounter.com" async src="https://zgo.at"></script>
 </body>
 </html>
