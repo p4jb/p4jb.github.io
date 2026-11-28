@@ -20,8 +20,8 @@
 
   var sysEl = document.getElementById("sys-ua");
   if (sysEl) {
-    if (ps4Match && ps4Match[1]) sysEl.textContent = "PlayStation 4 — FW " + ps4Match[1];
-    else if (ps5Match && ps5Match[1]) sysEl.textContent = "PlayStation 5 — FW " + ps5Match[1];
+    if (ps4Match && ps4Match) sysEl.textContent = "PlayStation 4 — FW " + ps4Match;
+    else if (ps5Match && ps5Match) sysEl.textContent = "PlayStation 5 — FW " + ps5Match;
     else sysEl.textContent = "Web Browser (" + (navigator.onLine ? "Online" : "Offline") + ")";
   }
 
@@ -76,8 +76,8 @@
 
   // 5. التوجيه التلقائي لسوفت وير البلايستيشن
   var btnDetect = document.getElementById("auto-fw-btn");
-  if (btnDetect && ps4Match && ps4Match[1]) {
-    var fw = parseFloat(ps4Match[1]);
+  if (btnDetect && ps4Match && ps4Match) {
+    var fw = parseFloat(ps4Match);
     var target = "#firmwares";
 
     if (fw >= 14.00 && fw <= 14.02) target = "./1400/index.html";
@@ -91,42 +91,42 @@
     if (target !== "#firmwares") {
       btnDetect.href = target;
       if (isAuto) {
-        btnDetect.textContent = "Detected PS4 " + ps4Match[1] + " — Loading...";
+        btnDetect.textContent = "Detected PS4 " + ps4Match + " — Loading...";
         setTimeout(function () {
           if (isAuto) window.location.href = target;
         }, 1500);
       } else {
-        btnDetect.textContent = "Detected PS4 " + ps4Match[1] + " (Auto-Load Paused — Click to Open)";
+        btnDetect.textContent = "Detected PS4 " + ps4Match + " (Auto-Load Paused — Click to Open)";
       }
     } else {
-      btnDetect.textContent = "PS4 FW " + ps4Match[1] + " — Select Firmware Below";
+      btnDetect.textContent = "PS4 FW " + ps4Match + " — Select Firmware Below";
     }
-  } else if (btnDetect && ps5Match && ps5Match[1]) {
-    btnDetect.textContent = "PS5 FW " + ps5Match[1] + " Detected";
+  } else if (btnDetect && ps5Match && ps5Match) {
+    btnDetect.textContent = "PS5 FW " + ps5Match + " Detected";
   } else if (btnDetect) {
     btnDetect.textContent = "Browse Firmware Library ↓";
   }
 
-  // 6. تأثير التموج واللمعان الزجاجي للكروت
-  var cards = document.querySelectorAll(".glass-card");
-  for (var i = 0; i < cards.length; i++) {
-    (function (card) {
+  // 6. تأثير التموج واللمعان الزجاجي الموحد (الهيدر + الصندوق الرئيسي + الكروت)
+  var glassTargets = document.querySelectorAll(".glass-card, .core-hero, .core-header");
+  for (var i = 0; i < glassTargets.length; i++) {
+    (function (el) {
       var glow = document.createElement("span");
       glow.className = "liquid-glow";
-      card.appendChild(glow);
+      el.appendChild(glow);
 
-      card.addEventListener("mousemove", function (e) {
+      el.addEventListener("mousemove", function (e) {
         if (document.body.classList.contains("lite-mode")) return;
-        var rect = card.getBoundingClientRect();
+        var rect = el.getBoundingClientRect();
         glow.style.left = (e.clientX - rect.left) + "px";
         glow.style.top = (e.clientY - rect.top) + "px";
       });
 
-      card.addEventListener("focus", function () {
+      el.addEventListener("focus", function () {
         if (document.body.classList.contains("lite-mode")) return;
         glow.style.left = "50%";
         glow.style.top = "50%";
       });
-    })(cards[i]);
+    })(glassTargets[i]);
   }
 })();
