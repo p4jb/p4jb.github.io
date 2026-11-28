@@ -3,57 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>P4JB // PS4 14.00-14.02 HOST / GOLDHEN</title>
-<link rel="icon" type="image/png" href="../P4JB.png">
-<link rel="stylesheet" href="../p4jb-liquid.css">
+<meta name="theme-color" content="#050a18">
+<title>P4JB v2.0 // PS4 14.00-14.02 HOST / GOLDHEN</title>
+<link rel="stylesheet" href="../p4jb-ui-core.css?v=2.0">
 <style>
-/* P4JB 14.00-14.02 host: presentation only */
-.app{width:min(1100px,calc(100% - 48px));min-height:100vh;margin:0 auto;padding:16px 0 12px;display:flex;flex-direction:column}
-.bar{width:100%;margin:0;padding:16px 24px;border-radius:24px;font:700 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.08em}
-.bar b{color:#8fe4ff;font-weight:800}.bar-fw{color:rgba(225,240,255,.78)}
-.layout{width:100%;margin:0;padding:34px 0 24px;display:flex;flex:1;flex-direction:column;justify-content:center}
-.kicker{color:#8fe4ff;font:700 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.16em;margin:0 0 14px}
-h1{color:#fff;font:750 clamp(32px,5vw,54px)/1.08 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.045em;margin:0}
-h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#80dfff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:rgba(225,240,255,.78);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:13px 0 0;max-width:720px}
-.boot{margin:18px 0 0;padding:18px 22px;color:rgba(225,240,255,.82);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-.boot b{color:#63e6b0}
-.status{margin-top:16px;padding:20px 22px;border-radius:24px}
-#state{color:#9be7ff;font:750 22px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0 0 10px}
-#det{color:rgba(225,240,255,.82);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0 0 6px}
+#state{color:#00e5ff;font:800 18px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0 0 10px}
+#det{color:#d8ecff;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0 0 6px}
 #det b{color:#fff;font-weight:700}
-#cache{color:rgba(225,240,255,.68);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0;min-height:16px}
+#cache{color:#b8d8f8;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0;min-height:16px}
 #cache.cacheok,.ok{color:#63e6b0}
 .bad{color:#ff8b9a}.warn{color:#ffd27a}
-.foot{width:100%;margin:18px 0 0;padding:14px 6px 4px;text-align:center;display:block}
-@media(max-width:760px){.app{width:calc(100% - 24px);padding:10px 0}.layout{padding:24px 0 18px}h1{font-size:38px}.status{padding:16px}.foot{padding-bottom:64px}}
 </style>
 </head>
-<body>
-    <div class="app">
-        <header class="bar">
-            <span><b>P4JB</b> // ps4 hosts</span>
-            <span class="bar-fw">fw 14.00-14.02 ready</span>
+<body class="crystal-dashboard">
+    <div class="core-container">
+        <header class="core-header">
+            <a class="brand" href="../index.html">
+              <div class="brand-badge">P4</div>
+              <div class="brand-text"><strong>P4JB <span style="color:#00e5ff;font-size:12px">v2.0</span></strong><small>FW 14.00–14.02 HOST</small></div>
+            </a>
+            <div class="core-actions">
+              <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+              <a class="pill-btn" href="../support.html">♡ Support</a>
+              <a class="pill-btn active" href="../index.html">← All Firmwares</a>
+            </div>
         </header>
 
-        <main class="layout">
-            <p class="kicker">$ ./launch --slopkit afterglow</p>
-            <h1>Afterglow <em>14.00-14.02</em> host</h1>
-            <p class="sub">WebKit + afterglow kernel host by P4JB.</p>
-            <ul class="boot">
-                <li>[ <b>ok</b> ] afterglow kernel stage ready</li>
-                <li>[ <b>ok</b> ] goldhen v2.4b18.14 staged</li>
-                <li>[ <b>ok</b> ] offline cache ready</li>
+        <main>
+          <section class="core-hero">
+            <div class="eyebrow">$ ./launch --slopkit afterglow</div>
+            <h1>Afterglow <span style="color:#00e5ff;">14.00–14.02</span></h1>
+            <p>WebKit + afterglow kernel host by P4JB.</p>
+            <ul class="boot-list">
+                <li>[ <b>OK</b> ] afterglow kernel stage ready</li>
+                <li>[ <b>OK</b> ] goldhen v2.4b18.14 staged</li>
+                <li>[ <b>OK</b> ] offline cache ready</li>
             </ul>
+          </section>
 
-            <section class="status" id="wrap">
+            <section class="status-panel" id="wrap">
                 <div id="state">detecting firmware...</div>
                 <div id="det"></div>
                 <div id="cache"></div>
             </section>
 
         </main>
-    </div>
 
 <script>
 (function () {
@@ -260,11 +254,11 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#80dfff);-webkit-b
 }());
 </script>
 
-<!-- P4JB support link: intentionally lightweight for the PS4 browser. -->
-<style id="P4JB-support-style">
-.P4JB-support{position:fixed;right:18px;bottom:18px;z-index:2147483647;display:block;padding:10px 15px;border:1px solid rgba(255,255,255,.42);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(0,145,255,.18));color:#fff!important;font:700 12px Arial,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.3),inset 0 1px 4px rgba(255,255,255,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.P4JB-support:hover,.P4JB-support:focus{border-color:#8fe4ff;outline:none}
-</style>
-<a class="P4JB-support" href="https://sudoblackarch.github.io/support/" aria-label="Support me">Support me!</a>
+<footer class="core-footer">
+  <span><strong>P4JB v2.0</strong> — Built for the PlayStation 4 community</span>
+  <span>© 2026 P4JB. All rights reserved.</span>
+</footer>
+<script src="../p4jb-ui-core.js?v=2.0"></script>
+    </div>
 </body>
 </html>

@@ -3,36 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>P4JB // PS4 11.00–13.00 HOST</title>
-
-
-<link rel="stylesheet" href="/p4jb-liquid.css?v=ios26-r1">
+<meta name="theme-color" content="#050a18">
+<title>P4JB v2.0 // PS4 11.00–13.00 HOST</title>
+<link rel="stylesheet" href="../p4jb-ui-core.css?v=2.0">
 </head>
-<body>
-<div class="app">
-        <header class="bar">
-            <span><b>P4JB</b> // ps4 hosts</span>
-            <span class="bar-fw">fw family router</span>
+<body class="crystal-dashboard">
+<div class="core-container">
+        <header class="core-header">
+            <a class="brand" href="../index.html">
+              <div class="brand-badge">P4</div>
+              <div class="brand-text"><strong>P4JB <span style="color:#00e5ff;font-size:12px">v2.0</span></strong><small>FW 11.00–13.00 HOST</small></div>
+            </a>
+            <div class="core-actions">
+              <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+              <a class="pill-btn" href="../support.html">♡ Support</a>
+              <a class="pill-btn active" href="../index.html">← All Firmwares</a>
+            </div>
         </header>
 
-        <main class="layout">
-            <p class="kicker">$ ./launch --slopkit</p>
-            <h1>SlopKit <em>11.00-13.00</em> host</h1>
-            <p class="sub">SlopKit WebKit host for PlayStation 4.</p>
-            <ul class="boot">
-                <li>[ <b>ok</b> ] webkit chain ready</li>
-                <li>[ <b>ok</b> ] offline cache ready</li>
+        <main>
+          <section class="core-hero">
+            <div class="eyebrow">$ ./launch --slopkit</div>
+            <h1>SlopKit <span style="color:#00e5ff;">11.00–13.00</span></h1>
+            <p>SlopKit WebKit host for PlayStation 4.</p>
+            <ul class="boot-list">
+                <li>[ <b>OK</b> ] webkit chain ready</li>
+                <li>[ <b>OK</b> ] offline cache ready</li>
             </ul>
+          </section>
 
-            <section class="status" id="wrap">
+            <section class="status-panel" id="wrap">
                 <div id="state">detecting firmware...</div>
                 <div id="det"></div>
                 <div id="cache"></div>
             </section>
 
-            <footer class="modx-copyright"><span>© 2026 P4JB — Built for the PlayStation 4 community. All Rights Reserved.</span><span>Designed with passion. Powered by the community.</span></footer>
         </main>
-    </div>
 
 <script>
 (function () {
@@ -264,7 +270,12 @@
 
 <!-- PSPulse support link: intentionally lightweight for the PS4 browser. -->
 
-<a class="pspulse-support" href="https://sudoblackarch.github.io/support/" aria-label="Support me">Support me!</a>
+<footer class="core-footer">
+  <span><strong>P4JB v2.0</strong> — Built for the PlayStation 4 community</span>
+  <span>© 2026 P4JB. All rights reserved.</span>
+</footer>
+<script src="../p4jb-ui-core.js?v=2.0"></script>
+    </div>
 
 <script>
 (function () {
