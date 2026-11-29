@@ -1,0 +1,23 @@
+name: Bulk Update All Files
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update all HTML, CSS, and JS files
+        run: |
+          find . -name "*.html" -type f -exec sed -i 's/All rights reserved\./All rights reserved. • P4JB Host 2.0 Update/gI' {} +
+          find . \( -name "*.css" -o -name "*.js" \) -not -path "./.github/*" -type f -exec sed -i '1i /* P4JB Host 2.0 Update */' {} +
+      - name: Commit and push all changes
+        run: |
+          git config user.name "p4jb"
+          git config user.email "p4jb@://github.com"
+          git add -A
+          git commit -m "P4JB Host 2.0 Update" || exit 0
+          git push
