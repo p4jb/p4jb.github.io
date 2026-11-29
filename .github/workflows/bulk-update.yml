@@ -10,14 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Update all HTML, CSS, and JS files
-        run: |
-          find . -name "*.html" -type f -exec sed -i 's/All rights reserved\./All rights reserved. • P4JB Host 2.0 Update/gI' {} +
-          find . \( -name "*.css" -o -name "*.js" \) -not -path "./.github/*" -type f -exec sed -i '1i /* P4JB Host 2.0 Update */' {} +
-      - name: Commit and push all changes
+      - name: Update commit message for EVERY file in repo
         run: |
           git config user.name "p4jb"
           git config user.email "p4jb@://github.com"
+          mkdir -p /tmp/p4jb_all
+          find . -maxdepth 1 -mindepth 1 -not -name ".git" -not -name ".github" -exec mv {} /tmp/p4jb_all/ \;
+          git add -A
+          git commit -m "Temp refresh" || exit 0
+          mv /tmp/p4jb_all/* .
           git add -A
           git commit -m "P4JB Host 2.0 Update" || exit 0
           git push
