@@ -120,3 +120,31 @@
     var a = e.target.closest("a");
     if (a) prefetchUrl(a.getAttribute("href"));
   }, { passive: true });
+  var targets = document.querySelectorAll(".glass-card, .core-hero, .core-header");
+  for (var i = 0; i < targets.length; i++) {
+    (function (el) {
+      var glow = document.createElement("span");
+      glow.className = "liquid-glow";
+      el.appendChild(glow);
+      var rect = null, ticking = false, lx = 0, ly = 0;
+      el.addEventListener("mouseenter", function () { rect = el.getBoundingClientRect(); }, { passive: true });
+      el.addEventListener("mousemove", function (e) {
+        if (document.body.classList.contains("lite-mode")) return;
+        lx = e.clientX; ly = e.clientY;
+        if (!ticking) {
+          requestAnimationFrame(function () {
+            if (!rect) rect = el.getBoundingClientRect();
+            glow.style.left = (lx - rect.left) + "px";
+            glow.style.top = (ly - rect.top) + "px";
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+      el.addEventListener("focus", function () {
+        if (document.body.classList.contains("lite-mode")) return;
+        glow.style.left = "50%"; glow.style.top = "50%";
+      }, { passive: true });
+    })(targets[i]);
+  }
+})();
