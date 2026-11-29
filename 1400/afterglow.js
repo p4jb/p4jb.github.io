@@ -1,3 +1,4 @@
+/* P4JB Host 2.0 Update */
 /*
     afterglow -- PlayStation 4 kernel exploit for firmware 14.00
     Port to the raw13 host (WebKit entry), from the Lua original.

@@ -1,3 +1,4 @@
+/* P4JB Host 2.0 Update */
 (function () {
     var timerId = null;
     var cacheWaitActive = false;

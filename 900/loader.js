@@ -1,3 +1,4 @@
+/* P4JB Host 2.0 Update */
 function getNode(id) { return document.getElementById(id); }
 function showNotice(message) {
     var notify = getNode('notify');

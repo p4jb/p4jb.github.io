@@ -1,3 +1,4 @@
+/* P4JB Host 2.0 Update */
 var cssLoadedScripts = Object.create(null);
 var cssJailbreakStarted = false;
 

@@ -1,3 +1,4 @@
+/* P4JB Host 2.0 Update */
 //#region Variables
 const NUM_REQS = 3; // 0x80 kmalloc zone since SceKernelAioRWRequest.sizeof * 3 = 0x78
 const WORKER_NUM = 2;

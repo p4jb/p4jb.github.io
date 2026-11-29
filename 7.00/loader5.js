@@ -1,3 +1,4 @@
+/* P4JB Host 2.0 Update */
 function ani2(){
  document.getElementById('notify').className = 'notification2'
  setTimeout(hide, 400)

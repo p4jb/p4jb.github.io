@@ -1,3 +1,4 @@
+/* P4JB Host 2.0 Update */
 export const REQUIRED_KEYS = [
   "fw_status",
   "wk_expm1_builtin",

@@ -1,3 +1,4 @@
+/* P4JB Host 2.0 Update */
 //#region Classes
 class RPCWorker {
   constructor(name) {

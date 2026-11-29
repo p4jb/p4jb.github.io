@@ -1,3 +1,4 @@
+/* P4JB Host 2.0 Update */
 // 1. Auto-Detect PS4 / PS5 Firmware
 (function () {
   var btn = document.getElementById("auto-fw-btn");

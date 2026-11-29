@@ -1,3 +1,4 @@
+/* P4JB Host 2.0 Update */
 // Payload delivery helpers for the PSPulse 9.xx host.
 // Keep this file ES5-compatible for the PS4 browser.
 
