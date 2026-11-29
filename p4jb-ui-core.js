@@ -89,8 +89,8 @@
       if (isAuto) {
         btnDetect.textContent = "Detected PS4 " + ps4Match[1] + " — Loading...";
         setTimeout(function () {
-          if (isAuto) window.location.href = target;
-        }, 1500);
+          if (isAuto) window.location.replace(target);
+        }, 450);
       } else {
         btnDetect.textContent = "Detected PS4 " + ps4Match[1] + " (Auto-Load Paused — Click to Open)";
       }
