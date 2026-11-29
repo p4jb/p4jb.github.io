@@ -380,7 +380,7 @@ body.lite-mode .liquid-glow {
 }
 
 /* =========================================================
-   P4JB ULTRA-SMOOTH PS4 WEBKIT ENGINE (FIXED SELECTORS)
+   P4JB PS4 WEBKIT 60FPS GPU ENGINE (ZERO VISUAL CHANGE)
    ========================================================= */
 html, body {
   -webkit-overflow-scrolling: touch;
@@ -389,7 +389,7 @@ html, body {
 }
 
 .glass-card, .core-header, .core-hero, .status-panel, .pill-btn,
-.grid-goldhen button, .grid button, .modal-box {
+.grid-goldhen button, .grid button, .modal-box, .liquid-glow {
   -webkit-transform: translate3d(0, 0, 0);
   transform: translate3d(0, 0, 0);
   -webkit-backface-visibility: hidden;
@@ -402,7 +402,7 @@ body:not(.lite-mode) {
 }
 
 .glass-card, .pill-btn, .grid-goldhen button, .grid button {
-  transition: transform 0.12s ease-out,
+  transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1),
               background-color 0.12s ease,
               border-color 0.12s ease !important;
 }
