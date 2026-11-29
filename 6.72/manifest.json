@@ -1,0 +1,24 @@
+{
+  "firmware": "6.72",
+  "status": "host-configured-awaiting-device-test",
+  "cache": "cache.html",
+  "cache_manifest": "cache.manifest",
+  "entry": "index.html",
+  "payload_loader": "pl_loader.js",
+  "payloads": [
+    "goldhen.bin",
+    "ftp.bin",
+    "ps4debug.bin",
+    "app2usb.bin",
+    "backup.bin",
+    "restore.bin",
+    "disable-updates.bin",
+    "enable-updates.bin",
+    "rif-renamer.bin",
+    "appcache-install.bin",
+    "history-blocker.bin",
+    "pup-decrypt.bin"
+  ],
+  "note": "GoldHEN 2.4b18.14 is configured to launch automatically after the offline cache opens the host. Device-side compatibility still requires PS4 testing.",
+  "goldhen": "2.4b18.14"
+}

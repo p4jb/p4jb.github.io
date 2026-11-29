@@ -1,0 +1,74 @@
+CACHE MANIFEST
+# P4JB Analytics offline queue 20261124
+# P4JB text-only header; M crown mark removed 20261123
+# P4JB removed missing optional pspulse image 20261123-r6
+# P4JB GoldHEN b18.14 auto-host + alert module correction 20261123-r5
+# P4JB all-view Liquid Glass + single GoldHEN 2.4b18.14 20261123-r4
+# P4JB Crystal Optics Pass 2026-11-22
+# P4JB Liquid Glass Ocean Edition 2026-11-22
+# P4JB cache pages synchronized to 5.05 template 20261122-r1
+# MODX Minimal Console cache restore 20261122
+# P4JB original cache design refresh 20261122
+# P4JB cache visual refresh 20261122 — 7.00-8.52 GoldHEN b18.14
+# resource-path-fix-20261021-main-v2 + MODX Cairo clock
+# offline-manifests-v1-20261021
+# v10 - goldhen b18.12 cache-error-guard dom-error-target-fix support-link-20261003
+
+# Liquid Glass unified redesign 20261122-v2
+
+# Liquid Glass unified redesign final 20261122-v3
+
+# Liquid Glass final clock polish 20261122-v4
+
+CACHE:
+../../p4jb-liquid.css
+../../modx-clock.js
+index.html
+alert.mjs
+config.mjs
+psfree.mjs
+goldhen.bin
+send.mjs
+lapse.mjs
+loader.js
+payloads.js
+lapse/ps4/750.mjs
+lapse/ps4/852.mjs
+lapse/ps4/850.mjs
+lapse/ps4/751.mjs
+lapse/ps4/700.mjs
+lapse/ps4/800.mjs
+rop/ps4/750.mjs
+rop/ps4/850.mjs
+rop/ps4/700.mjs
+rop/ps4/800.mjs
+module/offset.mjs
+module/utils.mjs
+module/view.mjs
+module/rw.mjs
+module/memtools.mjs
+module/chain.mjs
+module/int64.mjs
+module/mem.mjs
+kpatch/700.elf
+kpatch/850.elf
+kpatch/750.elf
+kpatch/800.elf
+payloads/app2usb.bin
+payloads/appcache-install.bin
+payloads/backup.bin
+payloads/disable-updates.bin
+payloads/enable-updates.bin
+payloads/ftp.bin
+payloads/history-blocker.bin
+payloads/ps4-psfree-fix.bin
+payloads/ps4debug.bin
+payloads/pup-decrypt.bin
+payloads/restore.bin
+payloads/rif-renamer.bin
+payloads/WebRTE_900.bin
+
+cache.html
+
+NETWORK:
+*

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a18">
+<title>P4JB // PS4 13.02–13.52 GOLDHEN</title>
+<link rel="stylesheet" href="../p4jb-ui-core.css?v=2.4">
+<style>
+  #state { font-size: 16px; font-weight: 800; color: #00e5ff; margin-bottom: 12px; }
+  #state.warn { color: #facc15; }
+  #state.bad { color: #f87171; }
+  #out {
+    background: rgba(2, 8, 22, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 16px;
+    font: 12.5px/1.65 Consolas, "Liberation Mono", monospace;
+    color: #d8ecff;
+    max-height: 440px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  #out .ok { color: #4ade80; font-weight: 700; }
+  #out .warn { color: #facc15; }
+  #out .bad { color: #f87171; font-weight: 700; }
+</style>
+</head>
+<body class="crystal-dashboard">
+
+<div class="core-container">
+  <header class="core-header">
+    <a class="brand" href="../index.html">
+      <div class="brand-badge">P4</div>
+      <div class="brand-text">
+        <strong>P4JB</strong>
+        <small>SLOPKIT CHAIN · FW 13.02–13.52</small>
+      </div>
+    </a>
+    <div class="core-actions">
+      <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+      <a class="pill-btn" href="../support.html">♡ Support</a>
+      <a class="pill-btn active" href="../index.html">← All Firmwares</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="status-panel">
+      <div class="panel-head">
+        <span>JAILBREAK EXECUTION LOG</span>
+        <span>SLOPKIT + GOLDHEN</span>
+      </div>
+      <div id="state">loading jailbreak...</div>
+      <div id="out">Initializing SlopKit exploit chain...</div>
+    </section>
+  </main>
+
+  <footer class="core-footer">
+    <span><strong>P4JB</strong> — Built for the PlayStation 4 community</span>
+    <span>© 2026 P4JB. All rights reserved. • P4JB Host 2.0 Update</span>
+  </footer>
+</div>
+
+<script type="module">import "./jb.js";</script>
+<script>
+(function () {
+    var KEY = "modx-1352-reloads";
+    var MAX = 2;
+    var WINDOW_MS = 10 * 60 * 1000;
+    var handled = false;
+    function readBudget() {
+        var rec = null;
+        try { rec = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { rec = null; }
+        var now = Date.now();
+        if (!rec || typeof rec.n !== "number" || (now - rec.t) > WINDOW_MS) return { n: 0, t: now };
+        return rec;
+    }
+    function spendBudget() {
+        var rec = readBudget();
+        rec.n++;
+        rec.t = Date.now();
+        try {
+            sessionStorage.setItem(KEY, JSON.stringify(rec));
+            var check = JSON.parse(sessionStorage.getItem(KEY) || "null");
+            if (check && check.n === rec.n) return rec;
+        } catch (e) {}
+        return null;
+    }
+    function successSeen(txt) {
+        var lines = txt.split("\n");
+        for (var i = lines.length - 1; i >= 0; i--) {
+            if (lines[i].indexOf("PAYLOAD-RUNNING") !== -1) {
+                return lines[i].indexOf("PROOF-OK") === 0;
+            }
+        }
+        return false;
+    }
+    setInterval(function () {
+        try {
+            if (handled) return;
+            var st = document.getElementById("state");
+            var out = document.getElementById("out");
+            var txt = out ? out.textContent : "";
+            if (successSeen(txt)) {
+                try { sessionStorage.removeItem(KEY); } catch (e) {}
+                handled = true;
+                return;
+            }
+            if (!st || st.textContent !== "threw") return;
+            if (txt.indexOf("attempt-ceiling") === -1) return;
+            handled = true;
+            var rec = spendBudget();
+            if (!rec || rec.n > MAX) return;
+            st.textContent = "heap layout missed -- reloading for a fresh heap (" + rec.n + "/2)...";
+            st.className = "warn";
+            setTimeout(function () { location.reload(); }, 2000);
+        } catch (e) {}
+    }, 3000);
+})();
+</script>
+<script src="../p4jb-ui-core.js?v=2.1"></script>
+<script>
+(function () {
+  var endpoint = "https://faramawi.goatcounter.com/count";
+  var storageKey = "p4jb_analytics_offline_v1";
+  function readQueue() { try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (e) { return []; } }
+  function writeQueue(queue) { try { if (queue.length) localStorage.setItem(storageKey, JSON.stringify(queue)); else localStorage.removeItem(storageKey); } catch (e) {} }
+  function queueOfflineVisit() {
+    var queue = readQueue();
+    queue.push({ path: location.pathname + location.search, title: document.title || "P4JB", referrer: document.referrer || "" });
+    if (queue.length > 500) queue = queue.slice(-500);
+    writeQueue(queue);
+  }
+  function flushQueue() {
+    if (!navigator.onLine) return;
+    var queue = readQueue();
+    function sendNext() {
+      if (!queue.length) { writeQueue([]); return; }
+      var hit = queue[0], pixel = new Image();
+      pixel.onload = function () { queue.shift(); writeQueue(queue); sendNext(); };
+      pixel.onerror = function () {};
+      pixel.src = endpoint + "?p=" + encodeURIComponent(hit.path) + "&t=" + encodeURIComponent(hit.title) + "&r=" + encodeURIComponent(hit.referrer) + "&rnd=" + Date.now() + "-" + Math.floor(Math.random() * 1000000);
+    }
+    sendNext();
+  }
+  if (!navigator.onLine) queueOfflineVisit();
+  window.addEventListener("online", flushQueue);
+  window.addEventListener("pageshow", function () { if (navigator.onLine) flushQueue(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.manifest">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a18">
+<title>P4JB // PS4 6.00-11.02 CSSFontFace</title>
+<link rel="stylesheet" href="../../p4jb-ui-core.css?v=2.4">
+<style>
+  .boot-list { list-style: none; margin: 14px 0 0; color: #b8d8f8; font-size: 13px; line-height: 1.8; }
+  .boot-list b { color: #00e5ff; }
+  #UA, #cache { color: #b8d8f8; font-size: 12.5px; margin-top: 10px; overflow-wrap: anywhere; }
+  #cache.cacheok { color: #4ade80; }
+</style>
+</head>
+<body class="crystal-dashboard">
+
+<div class="core-container">
+  <header class="core-header">
+    <a class="brand" href="../../index.html">
+      <div class="brand-badge">P4</div>
+      <div class="brand-text">
+        <strong>P4JB</strong>
+        <small>CSSFontFace · FW 6.00–11.02</small>
+      </div>
+    </a>
+    <div class="core-actions">
+      <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+      <a class="pill-btn" href="../../support.html">♡ Support</a>
+      <a class="pill-btn active" href="../../index.html">← All Firmwares</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="core-hero">
+      <div class="eyebrow">$ ./launch --cssfontface</div>
+      <h1>CSSFontFace <span style="color:#00e5ff;">6.00–11.02</span></h1>
+      <p>Offline auto GoldHEN loader by P4JB.</p>
+      <ul class="boot-list">
+        <li>[ <b>OK</b> ] CSSFontFace chain ready</li>
+        <li>[ <b>OK</b> ] GoldHEN v2.4B18.14 staged</li>
+        <li>[ <b>OK</b> ] Offline cache ready</li>
+      </ul>
+      <p id="UA">Running on:</p>
+      <p id="cache">Checking offline cache...</p>
+    </section>
+
+    <section class="status-panel">
+      <div class="panel-head">
+        <span>EXPLOIT OUTPUT</span>
+        <span>CSSFontFace</span>
+      </div>
+      <pre id="console">Ready. Awaiting execution...</pre>
+    </section>
+
+    <section class="controls">
+      <div class="section-title">Exploit Control</div>
+      <form id="kernel-options">
+        <span class="chain-label">Kernel chain</span>
+        <div class="chain-options">
+          <input type="radio" name="kernel" id="netctrl-exploit" value="netctrl">
+          <label class="chain-option" for="netctrl-exploit">Poops</label>
+          <input type="radio" name="kernel" id="lapse-exploit" value="lapse">
+          <label class="chain-option" for="lapse-exploit">Lapse</label>
+        </div>
+        <button id="jeilbrek" type="button">Jailbreak</button>
+        <button id="reloadBtn" type="button">Reload</button>
+        <div class="auto-jb">
+          <label class="auto-jb-label" for="autoJbInput" id="autoJbLabel">Auto Jailbreak</label>
+          <input id="autoJbInput" type="checkbox">
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="core-footer">
+    <span><strong>P4JB</strong> — Built for the PlayStation 4 community</span>
+    <span>© 2026 P4JB. All rights reserved. • P4JB Host 2.0 Update</span>
+  </footer>
+</div>
+
+<script src="src/main.js"></script>
+<script src="includes/script.js"></script>
+<script>
+(function () {
+  var cache = window.applicationCache;
+  var status = document.getElementById("cache");
+  function show(message, ready) {
+    if (!status) return;
+    status.textContent = message;
+    status.className = ready ? "cacheok" : "";
+  }
+  if (!cache || !document.documentElement.hasAttribute("manifest")) {
+    show("Application cache unavailable");
+    return;
+  }
+  cache.addEventListener("checking", function () { show("Checking offline cache..."); }, false);
+  cache.addEventListener("downloading", function () { show("Installing offline cache..."); }, false);
+  cache.addEventListener("progress", function (event) {
+    if (event && event.total > 0) show("Caching " + Math.round(event.loaded / event.total * 100) + "%");
+  }, false);
+  cache.addEventListener("cached", function () { show("Cached for offline use", true); }, false);
+  cache.addEventListener("noupdate", function () { show("Cached — offline ready", true); }, false);
+  cache.addEventListener("updateready", function () { show("Cache update ready", true); }, false);
+  cache.addEventListener("error", function () {
+    if (cache.status === cache.IDLE || cache.status === cache.UPDATEREADY) show("Cached — offline ready", true);
+    else show("Cache failed — check the connection and retry manually");
+  }, false);
+  cache.addEventListener("obsolete", function () { show("Cache obsolete — clear browser data and reload"); }, false);
+  if (!navigator.onLine) show("Offline — using cached resources", true);
+  else if (cache.status === cache.UPDATEREADY) show("Cache updated — reloading...", true);
+  else if (cache.status === cache.IDLE) show("Cached — offline ready", true);
+}());
+</script>
+<script src="../../p4jb-ui-core.js?v=2.1"></script>
+<script>
+window.addEventListener("load", function () {
+  var autoBox = document.getElementById("autoJbInput");
+  var jbBtn = document.getElementById("jeilbrek");
+  if (autoBox && !autoBox.checked) {
+    autoBox.checked = true;
+    autoBox.dispatchEvent(new Event("change"));
+  }
+  var cacheStatus = window.applicationCache ? window.applicationCache.status : 0;
+  if ((cacheStatus === 1 || !navigator.onLine) && jbBtn && !jbBtn.disabled) {
+    setTimeout(function () { jbBtn.click(); }, 2000);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.manifest">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#eaf2fb">
+<title>P4JB // PS4 5.05 HOST</title>
+
+<script src="exploit.js"></script>
+
+<link rel="stylesheet" href="/p4jb-liquid.css?v=ios26-r1">
+</head>
+<body onload="start505Host();">
+<script>
+
+        var host505Started = false;
+        var host505Watchdog = null;
+
+        function storage505Get(name, fallback) {
+            try {
+                var value = localStorage.getItem(name);
+                return value === null ? fallback : value;
+            } catch (error) {
+                return fallback;
+            }
+        }
+
+        function storage505Set(name, value) {
+            try { localStorage.setItem(name, String(value)); } catch (error) {}
+        }
+
+        function storage505Remove(name) {
+            try { localStorage.removeItem(name); } catch (error) {}
+        }
+
+        function session505Get(name) {
+            try { return sessionStorage.getItem(name); } catch (error) { return null; }
+        }
+
+        function session505Set(name, value) {
+            try { sessionStorage.setItem(name, String(value)); } catch (error) {}
+        }
+
+        function session505Remove(name) {
+            try { sessionStorage.removeItem(name); } catch (error) {}
+        }
+
+        function status505(message) {
+            var element = document.getElementById('msgs2');
+            if (element) element.textContent = message;
+        }
+
+        function isSupported505() {
+            var ua = navigator.userAgent || '';
+            return /PlayStation 4/i.test(ua) &&
+                /PlayStation\s+4[\/ ]5\.05(?:[^0-9]|$)/i.test(ua);
+        }
+
+        function run505Once() {
+            if (host505Started) return;
+            host505Started = true;
+            status505('Starting exploit...');
+            try {
+                exploit();
+            } catch (error) {
+                status505('Startup failed. Reload the browser before retrying.');
+                var menuMessage = document.getElementById('msgs');
+                if (menuMessage) {
+                    menuMessage.textContent = error && error.message ?
+                        error.message : String(error);
+                }
+            }
+        }
+
+        function start505Host() {
+            if (!isSupported505()) {
+                status505('Unsupported device or firmware. PS4 5.05 is required.');
+                return;
+            }
+
+            var ac = window.applicationCache;
+            var hasManifest = document.documentElement.hasAttribute('manifest');
+            if (!ac || !hasManifest) {
+                status505('Offline cache unavailable. Starting online mode...');
+                setTimeout(run505Once, 250);
+                return;
+            }
+
+            var finished = false;
+            function finish() {
+                if (finished) return false;
+                finished = true;
+                if (host505Watchdog !== null) {
+                    clearTimeout(host505Watchdog);
+                    host505Watchdog = null;
+                }
+                return true;
+            }
+
+            function ready(message) {
+                if (!finish()) return;
+                storage505Set('cached505', 'yes');
+                session505Remove('cacheReload505');
+                status505(message);
+                setTimeout(run505Once, 500);
+            }
+
+            function updateReady() {
+                if (!finish()) return;
+                storage505Set('cached505', 'yes');
+                try { ac.swapCache(); } catch (error) {}
+                if (session505Get('cacheReload505') !== 'yes') {
+                    session505Set('cacheReload505', 'yes');
+                    status505('Cache updated. Reloading once...');
+                    setTimeout(function () { window.location.reload(); }, 750);
+                } else {
+                    status505('Cache updated. Starting...');
+                    setTimeout(run505Once, 500);
+                }
+            }
+
+            function cacheError() {
+                if (!finish()) return;
+                storage505Remove('cached505');
+                status505('Offline cache failed. Check the connection and retry manually.');
+            }
+
+            ac.addEventListener('downloading', function () {
+                status505('Installing offline cache...');
+            }, false);
+            ac.addEventListener('progress', function (event) {
+                if (event && event.total > 0) {
+                    status505('Installing Offline Cache: ' +
+                        Math.round(100 * event.loaded / event.total) + '%');
+                }
+            }, false);
+            ac.addEventListener('cached', function () {
+                ready('Cache installed. Starting...');
+            }, false);
+            ac.addEventListener('noupdate', function () {
+                ready('Offline cache ready. Starting...');
+            }, false);
+            ac.addEventListener('updateready', updateReady, false);
+            ac.addEventListener('error', cacheError, false);
+            ac.addEventListener('obsolete', function () {
+                if (!finish()) return;
+                storage505Remove('cached505');
+                status505('Offline cache is obsolete. Clear browser data and reload.');
+            }, false);
+
+            if (ac.status === ac.UPDATEREADY) {
+                updateReady();
+            } else if (ac.status === ac.IDLE) {
+                ready('Offline cache ready. Starting...');
+            } else {
+                status505('Waiting for offline cache...');
+                host505Watchdog = setTimeout(function () {
+                    if (!finish()) return;
+                    status505('Cache check timed out. Retry manually.');
+                }, 60000);
+            }
+        }
+    
+</script>
+<div class="shell">
+<header class="topbar"><div class="brand"><div>P4JB<small>PLAYSTATION 4 HOST</small></div></div><div class="top-meta"><span class="online">FW 5.05 READY</span><span class="pill">FIRMWARE 5.05</span></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">$ ./launch --fw-505</div><h1>FW <span>5.05</span> host</h1><p class="subtitle">Offline auto GoldHEN loader by P4JB.</p><ul class="boot"><li>[ <b>ok</b> ] exploit chain ready</li><li>[ <b>ok</b> ] offline cache ready</li></ul></div><div class="fw-card"><small>SUPPORTED FIRMWARE</small><strong>5.05</strong></div></section>
+<section class="status-panel" aria-live="polite"><div class="panel-head"><strong>EXPLOIT STATUS</strong><span>5.05 EXPLOIT ENGINE</span></div><div id="progress" class="notification"><div id="msgs2">Initializing NEXUS host...</div></div><div id="menu" class="notification"><div id="msgs">Ready to Jailbreak</div></div></section>
+<section class="controls" id="controls">
+<div class="section-head"><h2>GoldHEN</h2><p>GOLDHEN PAYLOAD FOR FIRMWARE 5.05</p></div>
+<div class="grid-goldhen"><button onclick="load_goldhen18()" onmouseover="msgs.innerHTML='GoldHEN v2.4b18.12 for 5.05 Firmware'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">GoldHEN v2.4b18.12</button></div>
+<div class="section-head"><h2>Payload Library</h2><p>SELECT A TOOL TO LOAD IT</p></div>
+<div class="grid">
+<button onclick="load_ftp()" onmouseover="msgs.innerHTML='FTP Server - Start FTP server for file access'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">FTP Server</button>
+<button onclick="load_ps4debug()" onmouseover="msgs.innerHTML='PS4Debug - Enable debugging features'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">PS4Debug</button>
+<button onclick="load_app2usb()" onmouseover="msgs.innerHTML='App2USB - Transfer applications to USB storage'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">App2USB</button>
+<button onclick="load_backup()" onmouseover="msgs.innerHTML='Backup - Backup system data to USB'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">Backup</button>
+<button onclick="load_restore()" onmouseover="msgs.innerHTML='Restore - Restore system data from USB'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">Restore</button>
+<button onclick="load_disableUpdates()" onmouseover="msgs.innerHTML='Disable Updates - Block system updates'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">Disable Updates</button>
+<button onclick="load_enableUpdates()" onmouseover="msgs.innerHTML='Enable Updates - Allow system updates'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">Enable Updates</button>
+<button onclick="load_rifRenamer()" onmouseover="msgs.innerHTML='RIF Renamer - Manage license files'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">RIF Renamer</button>
+<button onclick="load_kernelClock()" onmouseover="msgs.innerHTML='Kernel Clock - System clock utility'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">Kernel Clock</button>
+<button onclick="load_appcacheInstall()" onmouseover="msgs.innerHTML='AppCache Install - Install application cache'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">AppCache Install</button>
+<button onclick="load_historyBlocker()" onmouseover="msgs.innerHTML='History Blocker - Block browser history tracking'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">History Blocker</button>
+<button onclick="load_pupDecrypt()" onmouseover="msgs.innerHTML='PUP Decrypt - Decrypt PS4 update files'" onmouseout="msgs.innerHTML='Ready to Jailbreak'">PUP Decrypt</button>
+</div></section>
+</main>
+<footer class="modx-copyright"><span>© 2026 P4JB — Built for the PlayStation 4 community. All rights reserved. • P4JB Host 2.0 Update</span><span>Designed with passion. Powered by the community.</span></footer>
+</div>
+<script>
+
+        function success() {
+            document.getElementById("menu").style.display = "block";
+            document.getElementById("progress").style.display = "none";
+            document.getElementById("controls").style.display = "block";
+        }
+
+        function allset() {
+            msgs.innerHTML = LoadedMSG;
+        }
+
+        var payloadBusy = false;
+        var PLfile = null;
+        var LoadedMSG = '';
+        var runPAYLOAD1 = null;
+        var allowedPayloads = {
+            'goldhen.bin': true,
+            'ftp.bin': true,
+            'ps4debug.bin': true,
+            'app2usb.bin': true,
+            'backup.bin': true,
+            'restore.bin': true,
+            'disable-updates.bin': true,
+            'enable-updates.bin': true,
+            'rif-renamer.bin': true,
+            'Kernel-Clock.bin': true,
+            'appcache-install.bin': true,
+            'history-blocker.bin': true,
+            'pup-decrypt.bin': true
+        };
+
+        function payloadError(message) {
+            payloadBusy = false;
+            msgs.textContent = message;
+        }
+
+        function load_payload() {
+            if (payloadBusy) return;
+            if (!allowedPayloads[PLfile]) {
+                payloadError('Unknown payload selected. Reload the host.');
+                return;
+            }
+
+            payloadBusy = true;
+            var requestedPayload = PLfile;
+            var req1 = new XMLHttpRequest();
+            req1.open('GET', requestedPayload, true);
+            req1.responseType = 'arraybuffer';
+            req1.timeout = 15000;
+            req1.ontimeout = function () {
+                payloadError('Payload request timed out. Reload before retrying.');
+            };
+            req1.onerror = function () {
+                payloadError('Payload request failed. Check the cached host files.');
+            };
+            req1.onabort = function () {
+                payloadError('Payload request was cancelled. Reload before retrying.');
+            };
+            req1.onreadystatechange = function () {
+                if (req1.readyState !== 4) return;
+                req1.onreadystatechange = null;
+                if (req1.status !== 200 || !req1.response ||
+                    req1.response.byteLength === 0) {
+                    payloadError('Payload file is unavailable. Do not continue.');
+                    return;
+                }
+                if (req1.response.byteLength > 0x200000) {
+                    payloadError('Payload is too large for the reserved memory area.');
+                    return;
+                }
+
+                try {
+                    var paddingSize = (4 - (req1.response.byteLength % 4)) % 4;
+                    var padding1 = new Uint8Array(paddingSize);
+                    var tmp1 = new Uint8Array(req1.response.byteLength + padding1.byteLength);
+                    tmp1.set(new Uint8Array(req1.response), 0);
+                    tmp1.set(padding1, req1.response.byteLength);
+                    var shellcode1 = new Uint32Array(tmp1.buffer);
+                    var code_addr1 = new int64(0x26100000, 0x00000009);
+                    p.syscall(477, code_addr1, 0x300000, 7, 0x41000, -1, 0);
+                    for (var i = 0; i < shellcode1.length; i++) {
+                        p.write4(code_addr1.add32(0x100000 + i * 4), shellcode1[i]);
+                    }
+                    runPAYLOAD1 = function () {
+                        p.fcall(code_addr1);
+                        PLfile = null;
+                        for (var x = 0; x < 0x300000; x += 8) {
+                            p.write8(code_addr1.add32(x), 0);
+                        }
+                        payloadBusy = false;
+                        runPAYLOAD1 = null;
+                        setTimeout(allset, 50);
+                    };
+                    setTimeout(runPAYLOAD1, 100);
+                } catch (error) {
+                    payloadError('Payload execution failed. Reload before retrying.');
+                }
+            };
+            req1.send(null);
+        }
+
+        function load_goldhen18() {
+            msgs.innerHTML = "Loading GoldHEN v2.4b18.12... Please Wait";
+            LoadedMSG = "GoldHEN v2.4b18.12 Loaded ✔";
+            PLfile = "goldhen.bin";
+            load_payload();
+        }
+
+        function load_ftp() {
+            msgs.innerHTML = "Loading FTP Server... Please Wait";
+            LoadedMSG = "FTP Server Loaded ✔";
+            PLfile = "ftp.bin";
+            load_payload();
+        }
+
+        function load_ps4debug() {
+            msgs.innerHTML = "Loading PS4Debug... Please Wait";
+            LoadedMSG = "PS4Debug Loaded ✔";
+            PLfile = "ps4debug.bin";
+            load_payload();
+        }
+
+        function load_app2usb() {
+            msgs.innerHTML = "Loading App2USB... Please Wait";
+            LoadedMSG = "App2USB Loaded ✔";
+            PLfile = "app2usb.bin";
+            load_payload();
+        }
+
+        function load_backup() {
+            msgs.innerHTML = "Loading Backup... Please Wait";
+            LoadedMSG = "Backup Loaded ✔";
+            PLfile = "backup.bin";
+            load_payload();
+        }
+
+        function load_restore() {
+            msgs.innerHTML = "Loading Restore... Please Wait";
+            LoadedMSG = "Restore Loaded ✔";
+            PLfile = "restore.bin";
+            load_payload();
+        }
+
+        function load_disableUpdates() {
+            msgs.innerHTML = "Loading Disable Updates... Please Wait";
+            LoadedMSG = "Disable Updates Loaded ✔";
+            PLfile = "disable-updates.bin";
+            load_payload();
+        }
+
+        function load_enableUpdates() {
+            msgs.innerHTML = "Loading Enable Updates... Please Wait";
+            LoadedMSG = "Enable Updates Loaded ✔";
+            PLfile = "enable-updates.bin";
+            load_payload();
+        }
+
+        function load_rifRenamer() {
+            msgs.innerHTML = "Loading RIF Renamer... Please Wait";
+            LoadedMSG = "RIF Renamer Loaded ✔";
+            PLfile = "rif-renamer.bin";
+            load_payload();
+        }
+
+        function load_kernelClock() {
+            msgs.innerHTML = "Loading Kernel Clock... Please Wait";
+            LoadedMSG = "Kernel Clock Loaded ✔";
+            PLfile = "Kernel-Clock.bin";
+            load_payload();
+        }
+
+        function load_appcacheInstall() {
+            msgs.innerHTML = "Loading AppCache Install... Please Wait";
+            LoadedMSG = "AppCache Install Loaded ✔";
+            PLfile = "appcache-install.bin";
+            load_payload();
+        }
+
+        function load_historyBlocker() {
+            msgs.innerHTML = "Loading History Blocker... Please Wait";
+            LoadedMSG = "History Blocker Loaded ✔";
+            PLfile = "history-blocker.bin";
+            load_payload();
+        }
+
+        function load_pupDecrypt() {
+            msgs.innerHTML = "Loading PUP Decrypt... Please Wait";
+            LoadedMSG = "PUP Decrypt Loaded ✔";
+            PLfile = "pup-decrypt.bin";
+            load_payload();
+        }
+    
+</script>
+
+<script>
+(function () {
+  var endpoint = "https://faramawi.goatcounter.com/count";
+  var storageKey = "p4jb_analytics_offline_v1";
+  function readQueue() { try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (e) { return []; } }
+  function writeQueue(queue) { try { if (queue.length) localStorage.setItem(storageKey, JSON.stringify(queue)); else localStorage.removeItem(storageKey); } catch (e) {} }
+  function queueOfflineVisit() {
+    var queue = readQueue();
+    queue.push({ path: location.pathname + location.search, title: document.title || "P4JB", referrer: document.referrer || "" });
+    if (queue.length > 500) queue = queue.slice(-500);
+    writeQueue(queue);
+  }
+  function flushQueue() {
+    if (!navigator.onLine) return;
+    var queue = readQueue();
+    function sendNext() {
+      if (!queue.length) { writeQueue([]); return; }
+      var hit = queue[0], pixel = new Image();
+      pixel.onload = function () { queue.shift(); writeQueue(queue); sendNext(); };
+      pixel.onerror = function () {};
+      pixel.src = endpoint + "?p=" + encodeURIComponent(hit.path) + "&t=" + encodeURIComponent(hit.title) + "&r=" + encodeURIComponent(hit.referrer) + "&rnd=" + Date.now() + "-" + Math.floor(Math.random() * 1000000);
+    }
+    sendNext();
+  }
+  if (!navigator.onLine) queueOfflineVisit();
+  window.addEventListener("online", flushQueue);
+  window.addEventListener("pageshow", function () { if (navigator.onLine) flushQueue(); });
+})();
+</script>
+<script data-goatcounter="https://faramawi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

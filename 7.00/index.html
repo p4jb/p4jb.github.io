@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf2fb">
+<title>P4JB // PS4 7.00–8.52 HOST</title>
+
+<script>
+if (window.applicationCache.status == '0') {
+    window.location.replace("version-selector.html");
+}
+</script>
+<script defer src="payloads.js"></script>
+<script defer src="loader.js"></script>
+<script type="module" src="alert.mjs"></script>
+
+<link rel="stylesheet" href="/p4jb-liquid.css?v=ios26-r1">
+</head>
+<body onload="if (window.ps4FirmwareSupported) load_exploit();">
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><div>P4JB<small>PLAYSTATION 4 HOST</small></div></div>
+ <div class="top-meta"><span class="online">FW 7.xx–8.xx READY</span><span class="pill">PSFREE / LAPSE · 7.xx–8.xx</span></div>
+</header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">$ ./launch --fw-900</div><h1>FW <span>7.00–8.52</span> host</h1><p class="subtitle">Offline PSFree / Lapse GoldHEN loader for PlayStation 4.</p><ul class="boot-status"><li>[ <b>ok</b> ] PSFree exploit chain ready</li><li>[ <b>ok</b> ] GoldHEN v2.4b18.14 payload ready</li><li>[ <b>ok</b> ] offline cache ready</li></ul></div>
+ <div class="fw-card"><small>DETECTED FIRMWARE</small><strong id="PS4fw">Checking...</strong></div>
+</section>
+<section class="status-panel" aria-live="polite">
+ <div class="panel-head"><strong>EXPLOIT STATUS</strong><span>PSFREE / WEBKIT MODULE</span></div>
+ <div id="notify" class="notification"><div id="log"></div></div>
+ <pre id="console" aria-hidden="true"></pre>
+ <div class="jailbreak-status" id="msgs2">Ready to Jailbreak</div>
+ <div class="status-meta">
+  <span class="status-pass">Successful attempts: <span id="passCounter">0</span></span>
+  <span class="status-fail">Unsuccessful attempts: <span id="failCounter">0</span></span>
+ </div>
+</section>
+<section class="controls">
+ <div class="section-head"><h2>Payload Library</h2><p>SELECT A TOOL TO LOAD IT THROUGH GOLDHEN BINLOADER</p></div>
+ <div class="grid">
+  <button onclick="load_PSFreeFix()" onMouseOver="document.getElementById('msgs2').innerHTML='PSFree Fix - Fixes PS4 PSFree exploit issues'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PSFree Fix</button>
+  <button onclick="load_ftp()" onMouseOver="document.getElementById('msgs2').innerHTML='FTP Server - Start FTP server for file access'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">FTP Server</button>
+  <button onclick="load_ps4debug()" onMouseOver="document.getElementById('msgs2').innerHTML='PS4Debug - Enable debugging features'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PS4Debug</button>
+  <button onclick="load_app2usb()" onMouseOver="document.getElementById('msgs2').innerHTML='App2USB - Transfer applications to USB storage'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">App2USB</button>
+  <button onclick="load_backup()" onMouseOver="document.getElementById('msgs2').innerHTML='Backup - Backup system data to USB'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Backup</button>
+  <button onclick="load_restore()" onMouseOver="document.getElementById('msgs2').innerHTML='Restore - Restore system data from USB'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Restore</button>
+  <button onclick="load_disable_updates()" onMouseOver="document.getElementById('msgs2').innerHTML='Disable Updates - Block system updates'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Disable Updates</button>
+  <button onclick="load_enable_updates()" onMouseOver="document.getElementById('msgs2').innerHTML='Enable Updates - Allow system updates'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Enable Updates</button>
+  <button onclick="load_appcache_install()" onMouseOver="document.getElementById('msgs2').innerHTML='AppCache Install - Install application cache'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">AppCache Install</button>
+  <button onclick="load_history_blocker()" onMouseOver="document.getElementById('msgs2').innerHTML='History Blocker - Block browser history tracking'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">History Blocker</button>
+  <button onclick="load_pup_decrypt()" onMouseOver="document.getElementById('msgs2').innerHTML='PUP Decrypt - Decrypt PS4 update files'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PUP Decrypt</button>
+  <button onclick="load_rif_renamer()" onMouseOver="document.getElementById('msgs2').innerHTML='RIF Renamer - Manage license files'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">RIF Renamer</button>
+  <button onclick="load_webrte()" onMouseOver="document.getElementById('msgs2').innerHTML='WebRTE - Real-time editing features'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">WebRTE</button>
+ </div>
+</section>
+</main>
+<footer class="modx-copyright"><span>© 2026 P4JB — Built for the PlayStation 4 community. All rights reserved. • P4JB Host 2.0 Update</span><span>Designed with passion. Powered by the community.</span></footer>
+</div>
+<script>// Firmware detection for PS4 7.00–8.52.
+UA = navigator.userAgent.substring(navigator.userAgent.indexOf("6.72 (") + 28, navigator.userAgent.indexOf(") Apple"));
+if (UA == "layStation 4/7.00") UA = "7.00";
+if (UA == "layStation 4/7.01") UA = "7.01";
+if (UA == "layStation 4/7.02") UA = "7.02";
+if (UA == "layStation 4/7.50") UA = "7.50";
+if (UA == "layStation 4/7.51") UA = "7.51";
+if (UA == "layStation 4/7.55") UA = "7.55";
+if (UA == "layStation 4/8.00") UA = "8.00";
+if (UA == "layStation 4/8.01") UA = "8.01";
+if (UA == "layStation 4/8.03") UA = "8.03";
+if (UA == "layStation 4/8.50") UA = "8.50";
+if (UA == "layStation 4/8.52") UA = "8.52";
+var supportedFW = ["7.00","7.01","7.02","7.50","7.51","7.55","8.00","8.01","8.03","8.50","8.52"];
+window.ps4FirmwareSupported = supportedFW.indexOf(UA) !== -1;
+if (!window.ps4FirmwareSupported) alert("This Is For PS4 FW 7.xx - 8.xx Only!");
+document.getElementById("PS4fw").innerHTML = "" + UA + "";
+if (localStorage.passcount == null || localStorage.passcount == undefined) localStorage.passcount = 0;
+if (localStorage.failcount == null || localStorage.failcount == undefined) localStorage.failcount = 0;
+if (document.getElementById("passCounter")) document.getElementById("passCounter").innerHTML = localStorage.passcount;
+if (document.getElementById("failCounter")) document.getElementById("failCounter").innerHTML = localStorage.failcount;</script>
+
+<script>
+(function () {
+  var endpoint = "https://faramawi.goatcounter.com/count";
+  var storageKey = "p4jb_analytics_offline_v1";
+  function readQueue() { try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (e) { return []; } }
+  function writeQueue(queue) { try { if (queue.length) localStorage.setItem(storageKey, JSON.stringify(queue)); else localStorage.removeItem(storageKey); } catch (e) {} }
+  function queueOfflineVisit() {
+    var queue = readQueue();
+    queue.push({ path: location.pathname + location.search, title: document.title || "P4JB", referrer: document.referrer || "" });
+    if (queue.length > 500) queue = queue.slice(-500);
+    writeQueue(queue);
+  }
+  function flushQueue() {
+    if (!navigator.onLine) return;
+    var queue = readQueue();
+    function sendNext() {
+      if (!queue.length) { writeQueue([]); return; }
+      var hit = queue[0], pixel = new Image();
+      pixel.onload = function () { queue.shift(); writeQueue(queue); sendNext(); };
+      pixel.onerror = function () {};
+      pixel.src = endpoint + "?p=" + encodeURIComponent(hit.path) + "&t=" + encodeURIComponent(hit.title) + "&r=" + encodeURIComponent(hit.referrer) + "&rnd=" + Date.now() + "-" + Math.floor(Math.random() * 1000000);
+    }
+    sendNext();
+  }
+  if (!navigator.onLine) queueOfflineVisit();
+  window.addEventListener("online", flushQueue);
+  window.addEventListener("pageshow", function () { if (navigator.onLine) flushQueue(); });
+})();
+</script>
+<script data-goatcounter="https://faramawi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

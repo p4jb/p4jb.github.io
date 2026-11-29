@@ -1,0 +1,43 @@
+CACHE MANIFEST
+# P4JB branding cleanup 20261129
+# P4JB Analytics offline queue 20261124
+# P4JB text-only header; M crown mark removed 20261123
+# P4JB cache manifest header fix 20261123-r36
+# P4JB clean theme reset 20261123-r34
+# P4JB iOS 26 Liquid Glass theme 20261123-r1
+# P4JB header READY status 20261123-r13
+# MODX Minimal Console cache restore 20261122
+# P4JB original cache design refresh 20261122
+# P4JB host shell refresh 20261122
+# MODX host shell update 20261121-v2
+# v15 - poops: no auto-reload, cache-only (no online fallback) 20261010
+# v16 - add 11.52 lapse routing 20261022
+
+
+
+
+CACHE:
+
+../p4jb-ui-core.css?v=2.4
+../p4jb-ui-core.js?v=2.1
+index.html
+run_lapse.html
+run_poops.html
+chain_lapse.js
+chain_poops.js
+core.js
+mem.js
+int64.js
+ps4_offsets.js
+rpc_worker.js
+payload.bin
+patches/1100.bin
+patches/1150.bin
+patches/1152.bin
+patches/1200.bin
+patches/1250.bin
+patches/1300.bin
+core.js?v=10
+
+NETWORK:
+*

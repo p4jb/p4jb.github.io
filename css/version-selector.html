@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" manifest="../navigation.manifest">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="0;url=latest/index.html">
+    <title>P4JB // Loading Latest GoldHEN</title>
+    <link rel="icon" type="image/png" href="../P4JB.png">
+    <link rel="stylesheet" href="/p4jb-liquid.css">
+    <style>
+        .redirect-message { text-align: center; padding: 48px 20px; }
+        .redirect-message p { opacity: .75; }
+        .redirect-spinner {
+            width: 28px; height: 28px; margin: 22px auto;
+            border: 3px solid rgba(255,255,255,.2);
+            border-top-color: #8edfff; border-radius: 50%;
+            animation: p4jb-spin .8s linear infinite;
+        }
+        @keyframes p4jb-spin { to { transform: rotate(360deg); } }
+    </style>
+    <script>
+        window.location.replace("latest/index.html");
+    </script>
+</head>
+<body>
+    <div class="shell">
+        <header class="topbar">
+            <div class="brand"><div>P4JB<small>PLAYSTATION 4 HOST</small></div></div>
+            <div class="fw">FIRMWARE&nbsp; 6.00-11.02</div>
+        </header>
+        <main class="panel redirect-message">
+            <h1>Loading <span>Latest GoldHEN</span></h1>
+            <div class="redirect-spinner" aria-hidden="true"></div>
+            <p>Redirecting to GoldHEN v2.4b18.14...</p>
+            <p><a href="latest/index.html">Continue if you are not redirected</a></p>
+        </main>
+        <footer class="modx-copyright">
+            <span>© 2026 P4JB — All rights reserved. • P4JB Host 2.0 Update</span>
+        </footer>
+    </div>
+</body>
+</html>

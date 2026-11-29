@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.manifest">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a18">
+<title>P4JB // PS4 14.00-14.02 HOST / GOLDHEN</title>
+<link rel="stylesheet" href="../p4jb-ui-core.css?v=2.4">
+<style>
+#state{color:#00e5ff;font:800 18px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0 0 10px}
+#det{color:#d8ecff;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0 0 6px}
+#det b{color:#fff;font-weight:700}
+#cache{color:#b8d8f8;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0;min-height:16px}
+#cache.cacheok,.ok{color:#63e6b0}
+.bad{color:#ff8b9a}.warn{color:#ffd27a}
+</style>
+</head>
+<body class="crystal-dashboard">
+    <div class="core-container">
+        <header class="core-header">
+            <a class="brand" href="../index.html">
+              <div class="brand-badge">P4</div>
+              <div class="brand-text"><strong>P4JB</strong><small>FW 14.00–14.02 HOST</small></div>
+            </a>
+            <div class="core-actions">
+              <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+              <a class="pill-btn" href="../support.html">♡ Support</a>
+              <a class="pill-btn active" href="../index.html">← All Firmwares</a>
+            </div>
+        </header>
+
+        <main>
+          <section class="core-hero">
+            <div class="eyebrow">$ ./launch --slopkit afterglow</div>
+            <h1>Afterglow <span style="color:#00e5ff;">14.00–14.02</span></h1>
+            <p>WebKit + afterglow kernel host by P4JB.</p>
+            <ul class="boot-list">
+                <li>[ <b>OK</b> ] afterglow kernel stage ready</li>
+                <li>[ <b>OK</b> ] goldhen v2.4b18.14 staged</li>
+                <li>[ <b>OK</b> ] offline cache ready</li>
+            </ul>
+          </section>
+
+            <section class="status-panel" id="wrap">
+                <div id="state">detecting firmware...</div>
+                <div id="det"></div>
+                <div id="cache"></div>
+            </section>
+
+        </main>
+
+<script>
+(function () {
+    var stateEl = document.getElementById("state");
+    var detEl = document.getElementById("det");
+    var cacheEl = document.getElementById("cache");
+    var launched = false;
+    var cacheFinished = false;
+    var cacheWatchdog = null;
+
+    function setState(text, cssClass) {
+        stateEl.textContent = text;
+        stateEl.className = cssClass || "";
+    }
+    function setCache(text, ok) {
+        cacheEl.textContent = text;
+        cacheEl.className = ok ? "cacheok" : "";
+    }
+    function queryValue(name) {
+        var match = new RegExp("[?&]" + name + "=([^&]*)").exec(location.search);
+        if (!match) return null;
+        try { return decodeURIComponent(match[1]); } catch (error) { return null; }
+    }
+    function sessionGet(name) {
+        try { return sessionStorage.getItem(name); } catch (error) { return null; }
+    }
+    function sessionSet(name, value) {
+        try {
+            sessionStorage.setItem(name, String(value));
+            return sessionStorage.getItem(name) === String(value);
+        } catch (error) { return false; }
+    }
+    function sessionRemove(name) {
+        try { sessionStorage.removeItem(name); } catch (error) {}
+    }
+
+    var SUPPORTED = { 1400: 1, 1402: 1 };
+    var key = null;
+    var fwnum = null;
+    var match = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (match) {
+        var minor = parseInt(match[2], 16);
+        var minorString = minor.toString(16);
+        if (minorString.length < 2) minorString = "0" + minorString;
+        key = match[1] + "." + minorString;
+        fwnum = parseInt(match[1], 10) * 100 + parseInt(minorString, 10);
+    }
+
+    var forced = queryValue("force") === "1";
+    var supported = fwnum !== null && SUPPORTED[fwnum] === 1;
+    detEl.innerHTML = "firmware <b>" + (key || "unknown") + "</b>"
+        + " &middot; <b>" + (supported ? "supported" : "unsupported") + "</b>";
+
+    var target = "jb.html" + location.search;
+    if (location.search.indexOf("log=") === -1)
+        target += (location.search ? "&" : "?") + "log=1";
+
+    var preflightKey = "P4JB-1400-preflight:" + target;
+    var cacheReloadKey = "P4JB-1400-cache-reload";
+
+    function go() {
+        if (launched) return;
+        launched = true;
+
+        if (sessionGet(preflightKey) !== "yes") {
+            if (!sessionSet(preflightKey, "yes")) {
+                setState("SESSION STORAGE UNAVAILABLE — press X to continue", "warn");
+                waitForTap("SESSION STORAGE UNAVAILABLE — press X to continue", function () {
+                    location.replace(target);
+                });
+                return;
+            }
+            setState("preparing a clean memory state...", "warn");
+            setTimeout(function () { location.reload(); }, 750);
+            return;
+        }
+
+        setState("loading jailbreak...", "warn");
+        location.replace(target);
+    }
+
+    function waitForTap(message, action) {
+        setState(message, "warn");
+        var fired = false;
+        function cleanup() {
+            window.removeEventListener("click", click, false);
+            window.removeEventListener("keydown", keydown, false);
+        }
+        function fire() {
+            if (fired) return;
+            fired = true;
+            cleanup();
+            action();
+        }
+        function click() { fire(); }
+        function keydown(event) {
+            var code = event.which || event.keyCode || 0;
+            var keyName = event.key || event.keyIdentifier || "";
+            if (code === 13 || code === 32 || keyName === "Enter" ||
+                keyName === " " || keyName === "Spacebar") {
+                event.preventDefault();
+                fire();
+            }
+        }
+        window.addEventListener("click", click, false);
+        window.addEventListener("keydown", keydown, false);
+    }
+
+    if (!supported && !forced) {
+        setState("UNSUPPORTED FIRMWARE — execution stopped", "bad");
+        setCache("This host supports PS4 14.00 and 14.02 only.");
+        return;
+    }
+
+    function finishCache() {
+        if (cacheFinished) return false;
+        cacheFinished = true;
+        if (cacheWatchdog !== null) {
+            clearTimeout(cacheWatchdog);
+            cacheWatchdog = null;
+        }
+        return true;
+    }
+
+    function reloadWithFreshCache(swap) {
+        if (!finishCache()) return;
+        if (swap) {
+            try { applicationCache.swapCache(); } catch (error) {}
+        }
+        sessionSet(preflightKey, "yes");
+        if (sessionGet(cacheReloadKey) === "yes") {
+            sessionRemove(cacheReloadKey);
+            go();
+            return;
+        }
+        sessionSet(cacheReloadKey, "yes");
+        setCache("cache ready — reloading once", true);
+        setTimeout(function () { location.reload(); }, 750);
+    }
+
+    var ac = window.applicationCache;
+    if (!ac || !document.documentElement.hasAttribute("manifest")) {
+        setCache("application cache unavailable");
+        go();
+        return;
+    }
+
+    ac.addEventListener("downloading", function () {
+        setCache("caching for offline use...");
+    }, false);
+    ac.addEventListener("progress", function (event) {
+        if (event && event.total > 0)
+            setCache("caching " + Math.round(event.loaded / event.total * 100) + "%");
+    }, false);
+    ac.addEventListener("cached", function () {
+        reloadWithFreshCache(false);
+    }, false);
+    ac.addEventListener("updateready", function () {
+        reloadWithFreshCache(true);
+    }, false);
+    ac.addEventListener("noupdate", function () {
+        if (!finishCache()) return;
+        sessionRemove(cacheReloadKey);
+        setCache("cached — offline ready", true);
+        go();
+    }, false);
+    ac.addEventListener("error", function () {
+        if (!finishCache()) return;
+        sessionRemove(cacheReloadKey);
+        setCache("cache unavailable");
+        waitForTap("CACHE FAILED — press X or tap to run online", go);
+    }, false);
+    ac.addEventListener("obsolete", function () {
+        if (!finishCache()) return;
+        sessionRemove(cacheReloadKey);
+        setCache("cache obsolete — clear browser data", false);
+        setState("CACHE OBSOLETE — clear browser data and reopen the host", "bad");
+    }, false);
+
+    if (!navigator.onLine) {
+        finishCache();
+        setCache("offline — using cached files", true);
+        go();
+    } else if (ac.status === ac.UPDATEREADY) {
+        reloadWithFreshCache(true);
+    } else if (ac.status === ac.CHECKING || ac.status === ac.DOWNLOADING ||
+               ac.status === ac.UNCACHED) {
+        setCache("waiting for offline cache...");
+        cacheWatchdog = setTimeout(function () {
+            if (!finishCache()) return;
+            setCache("cache check timed out");
+            waitForTap("CACHE TIMEOUT — press X or tap to run online", go);
+        }, 60000);
+    } else {
+        setCache("cached — checking for updates...");
+        try { ac.update(); } catch (error) {}
+        cacheWatchdog = setTimeout(function () {
+            if (!finishCache()) return;
+            sessionRemove(cacheReloadKey);
+            setCache("cached — offline ready", true);
+            go();
+        }, 5000);
+    }
+}());
+</script>
+
+<footer class="core-footer">
+  <span><strong>P4JB</strong> — Built for the PlayStation 4 community</span>
+  <span>© 2026 P4JB. All rights reserved. • P4JB Host 2.0 Update</span>
+</footer>
+<script src="../p4jb-ui-core.js?v=2.1"></script>
+    </div>
+</body>
+</html>
