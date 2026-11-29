@@ -103,20 +103,20 @@
     btnDetect.textContent = "Browse Firmware Library ↓";
   }
 
-  var targets = document.querySelectorAll(".glass-card, .core-hero, .core-header");
-  for (var i = 0; i < targets.length; i++) {
-    (function (el) {
-      var glow = document.createElement("span");
-      glow.className = "liquid-glow";
-      el.appendChild(glow);
-
-      el.addEventListener("mousemove", function (e) {
-        if (document.body.classList.contains("lite-mode")) return;
-        var rect = el.getBoundingClientRect();
-        glow.style.left = (e.clientX - rect.left) + "px";
-        glow.style.top = (e.clientY - rect.top) + "px";
-      });
-
-    })(targets[i]);
+  var prefetched = {};
+  function prefetchUrl(url) {
+    if (!url || prefetched[url] || url.indexOf("http") === 0 || url.indexOf("#") === 0) return;
+    prefetched[url] = true;
+    var link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = url;
+    document.head.appendChild(link);
   }
-})();
+  document.addEventListener("mouseover", function (e) {
+    var a = e.target.closest("a");
+    if (a) prefetchUrl(a.getAttribute("href"));
+  }, { passive: true });
+  document.addEventListener("focusin", function (e) {
+    var a = e.target.closest("a");
+    if (a) prefetchUrl(a.getAttribute("href"));
+  }, { passive: true });
