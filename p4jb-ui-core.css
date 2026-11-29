@@ -380,7 +380,7 @@ body.lite-mode .liquid-glow {
 }
 
 /* =========================================================
-   P4JB PS4 WEBKIT 60FPS GPU ENGINE (ZERO VISUAL CHANGE)
+   P4JB UI CORE — 60FPS SMOOTHNESS ENGINE (MATCHING LIQUID V1)
    ========================================================= */
 html, body {
   -webkit-overflow-scrolling: touch;
@@ -388,23 +388,24 @@ html, body {
   text-rendering: optimizeSpeed;
 }
 
-.glass-card, .core-header, .core-hero, .status-panel, .pill-btn,
+.core-header, .core-hero, .status-panel, .glass-card, .pill-btn,
 .grid-goldhen button, .grid button, .modal-box, .liquid-glow {
   -webkit-transform: translate3d(0, 0, 0);
   transform: translate3d(0, 0, 0);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  contain: layout style;
-}
-
-body:not(.lite-mode) {
-  --blur-amount: 6px;
+  contain: layout style paint;
 }
 
 .glass-card, .pill-btn, .grid-goldhen button, .grid button {
   transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1),
-              background-color 0.12s ease,
+              background 0.12s ease,
               border-color 0.12s ease !important;
+}
+
+.glass-card:hover, .glass-card:focus,
+.pill-btn:hover, .pill-btn:focus {
+  outline: none;
 }
 
 #myBar {
