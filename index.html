@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" manifest="cache.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050a18">
 <meta name="description" content="P4JB — Official PlayStation 4 Homebrew Host.">
 <title>P4JB — PS4 Host</title>
-<link rel="stylesheet" href="./p4jb-ui-core.css?v=2.4">
+<link rel="stylesheet" href="./p4jb-ui-core.css?v=2.5">
 </head>
 <body class="crystal-dashboard">
 
@@ -22,7 +22,7 @@
 
     <div class="core-actions">
       <button class="pill-btn active" id="btn-auto" onclick="toggleAuto()">⚡ Auto-FW: ON</button>
-      <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: OFF</button>
+      <button class="pill-btn" id="btn-lite" onclick="toggleLite()">🚀 Lite Mode: ON</button>
       <button class="pill-btn" onclick="openModal('fix-modal')">? Fix Issues</button>
       <button class="pill-btn" onclick="openModal('changelog-modal')">✦ Notes</button>
       <a class="pill-btn" href="./support.html">♡ Support</a>
@@ -31,7 +31,7 @@
 
   <div class="sys-strip">
     <div><span class="status-dot"></span>System: <strong id="sys-ua">Detecting Device...</strong></div>
-    <div>Engine: <strong>P4JB UI Core</strong> | Session: <strong id="session-timer">00:00s</strong></div>
+    <div>Cache: <strong id="cache-status">Checking...</strong> | Session: <strong id="session-timer">00:00s</strong></div>
   </div>
 
   <main>
@@ -148,7 +148,7 @@
   <div class="modal-box">
     <h3>? Quick Troubleshoot Guide</h3>
     <ul>
-      <li><strong>Out of Memory Error:</strong> Close all open browser tabs, clear cookies via OPTIONS, and enable <b>Lite Mode</b> in the top bar.</li>
+      <li><strong>Out of Memory Error:</strong> Close all open browser tabs, clear cookies via OPTIONS, and keep <b>Lite Mode</b> enabled.</li>
       <li><strong>FW 9.00 USB Prompt:</strong> Insert the USB drive only when the alert pops up, wait for the notification, then remove it.</li>
       <li><strong>Offline Usage:</strong> Once cached, disable internet in PS4 Settings → Network for instant offline loading.</li>
     </ul>
@@ -158,24 +158,51 @@
 
 <div class="modal-backdrop" id="changelog-modal" onclick="if(event.target===this)closeModal('changelog-modal')">
   <div class="modal-box">
-    <h3>✦ What's New in P4JB </h3>
+    <h3>✦ What's New in P4JB</h3>
     <ul>
-      <li><strong>P4JB UI Core :</strong> Unified interface engine with Liquid Glass hover & D-Pad effects.</li>
+      <li><strong>Offline AppCache Engine:</strong> Replaced Service Worker with native PS4 Application Cache for instant offline stability.</li>
       <li><strong>Smart Auto-Detect:</strong> Automatically detects PS4 firmware and redirects without manual clicks.</li>
-      <li><strong>Lite Performance Mode:</strong> One-click blur toggle for maximum WebKit stability on PS4 Fat.</li>
+      <li><strong>Lite Performance Mode:</strong> Enabled by default to minimize WebKit RAM usage on all PS4 models.</li>
     </ul>
     <button class="modal-close" onclick="closeModal('changelog-modal')">Close</button>
   </div>
 </div>
 
-<script src="./p4jb-ui-core.js?v=2.1"></script>
+<script src="./p4jb-ui-core.js?v=2.2"></script>
 <script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("./service-worker.js?v=2.0");
-    });
-  }
+  (function() {
+    var statusEl = document.getElementById("cache-status");
+    if (!window.applicationCache) {
+      if (statusEl) statusEl.textContent = "Not Supported";
+      return;
+    }
+    var appCache = window.applicationCache;
+    appCache.addEventListener("checking", function() {
+      if (statusEl) statusEl.textContent = "Checking...";
+    }, false);
+    appCache.addEventListener("downloading", function() {
+      if (statusEl) statusEl.textContent = "Caching...";
+    }, false);
+    appCache.addEventListener("progress", function(e) {
+      if (statusEl && e.lengthComputable) {
+        var pct = Math.round((e.loaded / e.total) * 100);
+        statusEl.textContent = "Caching " + pct + "%";
+      }
+    }, false);
+    appCache.addEventListener("cached", function() {
+      if (statusEl) statusEl.textContent = "Offline Ready ✔";
+    }, false);
+    appCache.addEventListener("noupdate", function() {
+      if (statusEl) statusEl.textContent = "Offline Ready ✔";
+    }, false);
+    appCache.addEventListener("updateready", function() {
+      if (statusEl) statusEl.textContent = "Updated ✔";
+      try { appCache.swapCache(); } catch (e) {}
+    }, false);
+    appCache.addEventListener("error", function() {
+      if (statusEl) statusEl.textContent = "Offline / Ready";
+    }, false);
+  })();
 </script>
-<script data-goatcounter="https://goatcounter.com" async src="https://zgo.at"></script>
 </body>
 </html>
