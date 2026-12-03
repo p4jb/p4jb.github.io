@@ -1,11 +1,12 @@
-/* P4JB Host 2.0 Update */
 /* =========================================================
-   P4JB UI CORE v2.0 — OFFICIAL LOGIC & AUTO-DETECTION ENGINE
+   P4JB UI CORE v2.5 — OFFICIAL LOGIC & AUTO-DETECTION ENGINE
    ========================================================= */
 (function () {
-  var isLite = false;
-  try { isLite = localStorage.getItem("p4jb_lite_mode") === "1"; } catch (e) {}
-  if (isLite) document.body.classList.add("lite-mode");
+  var isLite = true;
+  try {
+    if (localStorage.getItem("p4jb_lite_mode") === "0") isLite = false;
+  } catch (e) {}
+  document.body.classList.toggle("lite-mode", isLite);
 
   var isAuto = true;
   try {
@@ -28,9 +29,9 @@
     var sec = 0;
     setInterval(function () {
       sec++;
-      var m = String(Math.floor(sec / 60)).padStart(2, "0");
-      var s = String(sec % 60).padStart(2, "0");
-      timerEl.textContent = m + ":" + s + "s";
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      timerEl.textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s) + "s";
     }, 1000);
   }
 
@@ -83,6 +84,7 @@
     else if (fw >= 7.00 && fw <= 8.52) target = "./7.00/version-selector.html";
     else if (fw === 6.72) target = "./6.72/cache.html";
     else if (fw === 5.05) target = "./5.05/cache.html";
+    else if (fw >= 6.00 && fw < 7.00) target = "./css/version-selector.html";
 
     if (target !== "#firmwares") {
       btnDetect.href = target;
@@ -90,7 +92,7 @@
         btnDetect.textContent = "Detected PS4 " + ps4Match[1] + " — Loading...";
         setTimeout(function () {
           if (isAuto) window.location.replace(target);
-        }, 450);
+        }, 500);
       } else {
         btnDetect.textContent = "Detected PS4 " + ps4Match[1] + " (Auto-Load Paused — Click to Open)";
       }
@@ -103,48 +105,29 @@
     btnDetect.textContent = "Browse Firmware Library ↓";
   }
 
-  var prefetched = {};
-  function prefetchUrl(url) {
-    if (!url || prefetched[url] || url.indexOf("http") === 0 || url.indexOf("#") === 0) return;
-    prefetched[url] = true;
-    var link = document.createElement("link");
-    link.rel = "prefetch";
-    link.href = url;
-    document.head.appendChild(link);
-  }
-  document.addEventListener("mouseover", function (e) {
-    var a = e.target.closest("a");
-    if (a) prefetchUrl(a.getAttribute("href"));
-  }, { passive: true });
-  document.addEventListener("focusin", function (e) {
-    var a = e.target.closest("a");
-    if (a) prefetchUrl(a.getAttribute("href"));
-  }, { passive: true });
-  var targets = document.querySelectorAll(".glass-card, .core-hero, .core-header");
-  for (var i = 0; i < targets.length; i++) {
-    (function (el) {
-      var glow = document.createElement("span");
-      glow.className = "liquid-glow";
-      el.appendChild(glow);
-      var rect = null, ticking = false, lx = 0, ly = 0;
-      el.addEventListener("mouseenter", function () { rect = el.getBoundingClientRect(); }, { passive: true });
-      el.addEventListener("mousemove", function (e) {
-        if (document.body.classList.contains("lite-mode")) return;
-        lx = e.clientX; ly = e.clientY;
-        if (!ticking) {
-          requestAnimationFrame(function () {
-            if (!rect) rect = el.getBoundingClientRect();
-            glow.style.left = (lx - rect.left) + "px";
-            glow.style.top = (ly - rect.top) + "px";
-            ticking = false;
-          });
-          ticking = true;
-        }
-      }, { passive: true });
-      el.addEventListener("focus", function () {
-        if (document.body.classList.contains("lite-mode")) return;
-        glow.style.left = "50%"; glow.style.top = "50%";
-      }, { passive: true });
-    })(targets[i]);
+  if (!isLite) {
+    var targets = document.querySelectorAll(".glass-card, .core-hero, .core-header");
+    for (var i = 0; i < targets.length; i++) {
+      (function (el) {
+        var glow = document.createElement("span");
+        glow.className = "liquid-glow";
+        el.appendChild(glow);
+        var rect = null, ticking = false, lx = 0, ly = 0;
+        el.addEventListener("mouseenter", function () { rect = el.getBoundingClientRect(); }, { passive: true });
+        el.addEventListener("mousemove", function (e) {
+          if (document.body.classList.contains("lite-mode")) return;
+          lx = e.clientX; ly = e.clientY;
+          if (!ticking) {
+            requestAnimationFrame(function () {
+              if (!rect) rect = el.getBoundingClientRect();
+              glow.style.left = (lx - rect.left) + "px";
+              glow.style.top = (ly - rect.top) + "px";
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+      })(targets[i]);
+    }
   }
 })();
