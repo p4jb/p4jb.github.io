@@ -1,14 +1,18 @@
 CACHE MANIFEST
-# v2.5.0
+# v2.6.0
 
 CACHE:
+./
 index.html
 support.html
 changelog.html
-p4jb-ui-core.css
-p4jb-ui-core.js
+p4jb-ui-core.css?v=2.6
+p4jb-ui-core.js?v=2.6
 p4jb-liquid.css
 app.js
 
 NETWORK:
 *
+
+FALLBACK:
+/ index.html
