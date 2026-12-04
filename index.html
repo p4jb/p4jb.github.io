@@ -171,37 +171,65 @@
 <script src="./p4jb-ui-core.js?v=2.2"></script>
 <script>
   (function() {
+    // 1. تحسين إدارة الكاش (AppCache) مع التحديث الفوري
     var statusEl = document.getElementById("cache-status");
-    if (!window.applicationCache) {
-      if (statusEl) statusEl.textContent = "Not Supported";
-      return;
+    if (window.applicationCache) {
+      var appCache = window.applicationCache;
+
+      appCache.addEventListener("checking", function() {
+        if (statusEl) statusEl.textContent = "Checking...";
+      }, false);
+
+      appCache.addEventListener("downloading", function() {
+        if (statusEl) statusEl.textContent = "Caching...";
+      }, false);
+
+      appCache.addEventListener("progress", function(e) {
+        if (statusEl && e.lengthComputable) {
+          var pct = Math.round((e.loaded / e.total) * 100);
+          statusEl.textContent = "Caching " + pct + "%";
+        }
+      }, false);
+
+      appCache.addEventListener("cached", function() {
+        if (statusEl) statusEl.textContent = "Offline Ready ✔";
+      }, false);
+
+      appCache.addEventListener("noupdate", function() {
+        if (statusEl) statusEl.textContent = "Offline Ready ✔";
+      }, false);
+
+      appCache.addEventListener("updateready", function() {
+        if (statusEl) statusEl.textContent = "Updating...";
+        try {
+          appCache.swapCache();
+          // إعادة تحميل الصفحة تلقائياً لتطبيق التحديثات الجديدة فوراً
+          window.location.reload();
+        } catch (e) {
+          if (statusEl) statusEl.textContent = "Updated ✔";
+        }
+      }, false);
+
+      appCache.addEventListener("error", function() {
+        // إذا كان الجهاز أوفلاين، الكاش يعمل بشكل طبيعي
+        if (statusEl) statusEl.textContent = navigator.onLine ? "Cache Error" : "Offline Mode ✔";
+      }, false);
+    } else if (statusEl) {
+      statusEl.textContent = "Not Supported";
     }
-    var appCache = window.applicationCache;
-    appCache.addEventListener("checking", function() {
-      if (statusEl) statusEl.textContent = "Checking...";
-    }, false);
-    appCache.addEventListener("downloading", function() {
-      if (statusEl) statusEl.textContent = "Caching...";
-    }, false);
-    appCache.addEventListener("progress", function(e) {
-      if (statusEl && e.lengthComputable) {
-        var pct = Math.round((e.loaded / e.total) * 100);
-        statusEl.textContent = "Caching " + pct + "%";
+
+    // 2. تحسين التنقل بذراع التحكم (إغلاق النوافذ المنبثقة بزر الدائرة / ESC)
+    document.addEventListener("keydown", function(e) {
+      if (e.keyCode === 27 || e.keyCode === 8) { // ESC or Backspace/Circle on PS4
+        var modals = document.querySelectorAll(".modal-backdrop");
+        for (var i = 0; i < modals.length; i++) {
+          if (modals[i].style.display === "flex" || modals[i].classList.contains("open")) {
+            e.preventDefault();
+            closeModal(modals[i].id);
+          }
+        }
       }
-    }, false);
-    appCache.addEventListener("cached", function() {
-      if (statusEl) statusEl.textContent = "Offline Ready ✔";
-    }, false);
-    appCache.addEventListener("noupdate", function() {
-      if (statusEl) statusEl.textContent = "Offline Ready ✔";
-    }, false);
-    appCache.addEventListener("updateready", function() {
-      if (statusEl) statusEl.textContent = "Updated ✔";
-      try { appCache.swapCache(); } catch (e) {}
-    }, false);
-    appCache.addEventListener("error", function() {
-      if (statusEl) statusEl.textContent = "Offline / Ready";
-    }, false);
+    });
   })();
 </script>
 </body>
